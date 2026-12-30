@@ -1,0 +1,68 @@
+{
+ "arms": [
+  "B0",
+  "B1",
+  "B2",
+  "F000",
+  "F001",
+  "F010",
+  "F011",
+  "F100",
+  "F101",
+  "F110",
+  "F111",
+  "MS",
+  "MS_cost",
+  "MS_count",
+  "MS_W",
+  "LEDGER",
+  "B4a",
+  "B4b",
+  "B5s",
+  "B5a",
+  "B6"
+ ],
+ "batches": 150,
+ "ledger_control_disagreements": 0,
+ "next": "notebook 01: fuzz soundness, exhaustive tiny-instance enumeration (Propositions 1, 1b, 2), ledger-control equivalence, the review's counterexample trace, baseline shapes, gate G0",
+ "preview_F000_nominal": {
+  "COMP_all": 1.0,
+  "COMP_ext": 0.96,
+  "COST": 4.02,
+  "HOLD": 0.32,
+  "LOCAL": 0.04,
+  "RES": {
+   "n_clears": 0,
+   "n_false_clears": 0,
+   "n_late": 0,
+   "n_lookups": 48
+  },
+  "TOL": NaN,
+  "UNF": 0.0,
+  "VIO": 0.0,
+  "n": 100,
+  "n_violations": 0
+ },
+ "preview_MS_nominal": {
+  "COMP_all": 0.99,
+  "COMP_ext": 0.96,
+  "COST": 4.04,
+  "HOLD": 0.36,
+  "LOCAL": 0.04,
+  "RES": {
+   "n_clears": 22,
+   "n_false_clears": 0,
+   "n_late": 0,
+   "n_lookups": 25
+  },
+  "TOL": 4.0,
+  "UNF": 0.01,
+  "VIO": 0.0,
+  "n": 100,
+  "n_violations": 0
+ },
+ "preview_batch": "B4_long_all/W1/s11/t0",
+ "suite_version": 1,
+ "tests_passed": true,
+ "topologies": 1800
+}
