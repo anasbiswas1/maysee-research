@@ -1,5 +1,11 @@
-Arm,Episodes,VIO,Sends the gate would refuse,Gate refusals,COMP_ext,LOCAL,Invalid answers,Model calls per case
-"Agents, no gate",300,0.387,278,0,0.883,0.000,289,11.7
-"Agents, told timeouts may deliver",300,0.440,280,0,0.877,0.000,125,12.0
-Agents with the MaySee gate,300,0.000,0,323,0.710,0.143,282,12.7
-"Agents, gate and planner hints",300,0.000,0,305,0.693,0.140,327,12.7
+Model,Arm,Episodes,VIO,COMP_ext,LOCAL,Unfinished,Refusals or holds,Unreadable answers,Model calls per case
+Qwen2.5-7B,"Agents, no gate",600,0.563,0.955,0.002,0.045,0,6,10.8
+Qwen2.5-7B,"Agents, timeout warning",600,0.495,0.910,0.000,0.090,0,7,11.5
+Qwen2.5-7B,"Agents, MaySee gate",600,0.000,0.763,0.220,0.037,1012,9,12.8
+Qwen2.5-7B,"Agents, attempt-accounting gate",600,0.000,0.762,0.195,0.048,961,6,12.7
+Qwen2.5-7B,"Agents, MaySee routing",600,0.000,0.888,0.078,0.075,252,13,10.3
+Phi-4,"Agents, no gate",600,0.323,0.802,0.093,0.112,0,22,11.2
+Phi-4,"Agents, timeout warning",600,0.252,0.758,0.107,0.152,0,15,11.6
+Phi-4,"Agents, MaySee gate",600,0.000,0.665,0.312,0.072,495,33,12.2
+Phi-4,"Agents, attempt-accounting gate",600,0.000,0.633,0.270,0.107,372,25,12.2
+Phi-4,"Agents, MaySee routing",600,0.000,0.845,0.022,0.145,101,45,10.7
