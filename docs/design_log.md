@@ -13,3 +13,4 @@ Short factual record of design decisions, one line each, newest last.
 - 30 Dec 2026, nb05: live transport lane; resolution channels on the schedule object.
 - 30 Dec 2026, nb07: test evaluation under preregistration v1; C3 held (MS - F000 +0.128, lower limit +0.070).
 - 30 Dec 2026, nb09: agent analysis; A0 violations 116, A2 violations 0, A2 non-inferior to MS at 0.10: False.
+- 30 Dec 2026, nb11: amendment 6 preregistered (agent lane 2: A4 MaySee routing, constrained answers, seed 22, Qwen2.5-7B and Phi-4) before any model call.

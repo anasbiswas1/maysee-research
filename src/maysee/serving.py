@@ -5,6 +5,10 @@ with enough memory and bf16 support takes the full Qwen2.5-7B-Instruct checkpoin
 the AWQ-INT4 checkpoint in float16; nothing is card-specific. Generation is greedy (temperature 0) so a
 rerun reproduces the same actions; every prompt and answer is cached by content on Drive.
 
+Agent lane 2 (amendment 6): a model can be named explicitly (`Engine(model=...)`, bf16), and a prompt may
+carry a JSON schema as a third element; its answer is then constrained to that schema with vLLM structured
+output (`StructuredOutputsParams(json=...)`), and the schema is part of the cache key.
+
 Dry run (MAYSEE_DRY_RUN=1, set only by the offline check of a notebook): no model is loaded and the
 scripted stand-in in `agents.py` answers. Nothing it produces is a result.
 """
@@ -21,6 +25,7 @@ DRY_RUN = os.environ.get("MAYSEE_DRY_RUN") == "1"
 MODEL = {"bf16": "Qwen/Qwen2.5-7B-Instruct", "awq": "Qwen/Qwen2.5-7B-Instruct-AWQ", "bf16_min_gib": 22}
 MAX_LEN = 4096
 MAX_TOKENS = 200
+MAX_TOKENS_CONSTRAINED = 400     # schema strings are capped at 300 characters, so an answer closes well before this
 
 
 def hf_token() -> str | None:
@@ -86,8 +91,9 @@ class Cache:
                     continue
 
     @staticmethod
-    def key(model: str, system: str, user: str) -> str:
-        return hashlib.sha256(f"{C.PROMPT_VERSION}|{model}|{system}|{user}".encode()).hexdigest()
+    def key(model: str, system: str, user: str, schema: dict | None = None) -> str:
+        tail = "" if schema is None else "|" + json.dumps(schema, sort_keys=True)
+        return hashlib.sha256(f"{C.PROMPT_VERSION}|{model}|{system}|{user}{tail}".encode()).hexdigest()
 
     def add(self, items: list[tuple[str, str]]):
         with open(self.path, "a") as fh:
@@ -97,8 +103,15 @@ class Cache:
 
 
 class Engine:
-    def __init__(self, cache_path: Path, gpu_frac: float = 0.90):
-        self.checkpoint = {"model": "stand-in", "dtype": "none", "quantization": None} if DRY_RUN else choose_checkpoint()
+    def __init__(self, cache_path: Path, gpu_frac: float = 0.90, model: str | None = None,
+                 structured_backend: str = "auto"):
+        if DRY_RUN:
+            self.checkpoint = {"model": f"stand-in:{model}" if model else "stand-in", "dtype": "none", "quantization": None}
+        elif model:
+            self.checkpoint = {"model": model, "dtype": "bfloat16", "quantization": None}
+        else:
+            self.checkpoint = choose_checkpoint()
+        self.structured_backend = structured_backend
         self.cache = Cache(cache_path)
         self.n_model_calls = 0
         if DRY_RUN:
@@ -107,15 +120,17 @@ class Engine:
         hf_token()
         from vllm import LLM
         kw = dict(model=self.checkpoint["model"], dtype=self.checkpoint["dtype"], max_model_len=MAX_LEN,
-                  gpu_memory_utilization=gpu_frac, seed=0, enable_prefix_caching=True)
+                  gpu_memory_utilization=gpu_frac, seed=0, enable_prefix_caching=True,
+                  structured_outputs_config={"backend": structured_backend})
         if self.checkpoint["quantization"]:
             kw["quantization"] = self.checkpoint["quantization"]
         self.llm = LLM(**kw)
         self.tokenizer = self.llm.get_tokenizer()
 
-    def generate(self, prompts: list[tuple[str, str]]) -> list[str]:
+    def generate(self, prompts: list[tuple]) -> list[str]:
+        """prompts: (system, user) or (system, user, json_schema)."""
         model = self.checkpoint["model"]
-        keys = [Cache.key(model, s, u) for s, u in prompts]
+        keys = [Cache.key(model, p[0], p[1], p[2] if len(p) > 2 else None) for p in prompts]
         todo, seen = [], set()
         for i, k in enumerate(keys):
             if k not in self.cache.data and k not in seen:
@@ -131,8 +146,17 @@ class Engine:
                                                              {"role": "user", "content": prompts[i][1]}],
                                                             tokenize=False, add_generation_prompt=True)
                          for i, _ in todo]
-                outs = self.llm.generate(chats, SamplingParams(max_tokens=MAX_TOKENS, temperature=0.0, seed=0),
-                                         use_tqdm=False)
+                params = []
+                for i, _ in todo:
+                    schema = prompts[i][2] if len(prompts[i]) > 2 else None
+                    if schema is None:
+                        params.append(SamplingParams(max_tokens=MAX_TOKENS, temperature=0.0, seed=0))
+                    else:
+                        from vllm.sampling_params import StructuredOutputsParams
+                        params.append(SamplingParams(max_tokens=MAX_TOKENS_CONSTRAINED, temperature=0.0, seed=0,
+                                                     structured_outputs=StructuredOutputsParams(
+                                                         json=schema, disable_any_whitespace=True)))
+                outs = self.llm.generate(chats, params, use_tqdm=False)
                 texts = [o.outputs[0].text for o in outs]
             self.n_model_calls += len(todo)
             self.cache.add([(k, t) for (_, k), t in zip(todo, texts)])

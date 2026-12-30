@@ -35,7 +35,7 @@ RED, DRED, LRED = "#e03b2f", "#a3241b", "#fde3e0"
 NOTE_BG = "#ffd28f"                                  # untrusted free text (orange highlighter)
 OK_G = "#1d8a36"
 GRID = "#e6e6e6"
-BAND = "#e3eefb"                                     # the highlight behind ScoreBound
+BAND = "#e3eefb"                                     # the highlight behind MaySee
 OKBAND = "#e6f5ea"                                   # the region within the certified level
 
 DPI_PLOT = 600
@@ -365,13 +365,14 @@ ARM_NAMES = {
     "B5a": "Exposure budget, attempts", "B6": "Receipts known (reference)",
     "F000": "Attempt accounting (F000)", "F100": "+P (F100)", "F010": "+L (F010)", "F001": "+R (F001)",
     "F110": "+P+L (F110)", "F101": "+P+R (F101)", "F011": "+L+R (F011)", "F111": "+P+L+R (F111)",
-    "A0": "Agents, no gate", "A1": "Agents, told timeouts may deliver", "A2": "Agents with the MaySee gate",
-    "A3": "Agents, gate and planner hints",
+    "A0": "Agents, no gate", "A1": "Agents, timeout warning", "A2": "Agents, MaySee gate",
+    "A3": "Agents, attempt-accounting gate", "A4": "Agents, MaySee routing",
 }
+MODEL_NAMES = {"Qwen/Qwen2.5-7B-Instruct": "Qwen2.5-7B", "microsoft/phi-4": "Phi-4"}
 ARM_COLOURS = {"MS": BLUE, "MS_W": "#6aabf1", "MS_cost": "#0b4fa0", "MS_count": "#4f8fd9", "LEDGER": "#9a9a9a",
                "B0": RED, "B1": "#7a5200", "B2": "#00a37a", "B4a": "#f47230", "B4b": "#d98e04", "B5s": "#7c3aed",
                "B5a": "#4c1d95", "B6": "#263238", "F000": "#546e7a",
-               "A0": RED, "A1": "#f47230", "A2": BLUE, "A3": "#0b4fa0"}
+               "A0": DRED, "A1": "#f47230", "A2": "#6aabf1", "A3": SLATE, "A4": BLUE}
 LEAKY = ("B0", "B1", "B4a", "B5s")
 
 
@@ -752,7 +753,7 @@ def fig4_planner(oracle, out_dir):
 # ================================================================ result figures (5 to 9)
 def _label_ms(ax):
     for t in ax.get_yticklabels():
-        if t.get_text() in (arm_label("MS"), arm_label("A2")):
+        if t.get_text() in (arm_label("MS"), arm_label("A4")):
             t.set_weight("bold")
             t.set_color(DBLUE)
 
@@ -882,46 +883,82 @@ def fig7_hidden(hidden_rows, out_dir):
     return _save_plot(fig, Path(out_dir) / "fig7_hidden.png")
 
 
-def fig8_live_agent(live, agent, out_dir):
-    """(a) Live HTTP lane: intended against observed evidence class; (b) agent lane: leaks and completion for
-    A0 to A3 beside scripted MaySee and the completed-roles baseline on the same cases."""
+def model_label(model):
+    return MODEL_NAMES.get(model, str(model).split("/")[-1])
+
+
+def fig8_agents(agent, out_dir):
+    """LLM agents (agent lane 2) beside scripted arms on the same cases: (a) the share of cases with a leak, (b) the share
+    finished outside, per arm and model. Scripted rows are the same for every model (one marker)."""
     style()
-    fig, (a, b) = plt.subplots(1, 2, figsize=(PRINTED_WIDTH_IN, 3.0), gridspec_kw={"width_ratios": [0.8, 1.3]})
-    classes = ["OK", "FAILPRE", "UNKNOWN"]
-    ct = live.get("class_crosstab", {})
-    M_ = np.array([[ct.get(i, {}).get(o, 0) for o in classes] for i in classes], dtype=float)
-    a.imshow(M_ / np.maximum(M_.sum(1, keepdims=True), 1), cmap="Blues", vmin=0, vmax=1, aspect="auto")
-    for i in range(3):
-        for j in range(3):
-            a.text(j, i, f"{int(M_[i, j])}", ha="center", va="center", fontsize=7.5,
-                   color=WHITE if M_[i, j] > 0.5 * M_[i].sum() and M_[i].sum() else INK)
-    a.set_xticks(range(3))
-    a.set_xticklabels(["OK", "FAIL-\nPRE", "UN-\nKNOWN"])
-    a.set_yticks(range(3))
-    a.set_yticklabels(["OK", "FAILPRE", "UNKNOWN"])
-    a.set_xlabel("class seen by the client")
-    a.set_ylabel("fault injected")
-    a.set_title("(a) live transport")
-    for s in a.spines.values():
-        s.set_visible(False)
-    rows = agent.get("with_scripted", [])
-    d = pd.DataFrame(rows)
-    order = [k for k in ("A0", "A1", "A2", "A3", "MS", "B0") if k in set(d.arm)] if len(d) else []
-    if order:
-        g = d.groupby("arm").apply(lambda x: pd.Series({"VIO": np.average(x.VIO, weights=x.n),
-                                                        "COMP": np.average(x.COMP_ext, weights=x.n)}))
-        y = np.arange(len(order))[::-1]
-        b.barh(y + 0.19, [g.loc[k, "VIO"] for k in order], 0.36, color=RED, label="cases with a leak", zorder=3)
-        b.barh(y - 0.19, [g.loc[k, "COMP"] for k in order], 0.36, color=BLUE, label="finished outside", zorder=3)
-        b.set_yticks(y)
-        b.set_yticklabels([arm_label(k) if not k.startswith("A") else arm_label(k) for k in order])
-        _label_ms(b)
-        b.set_xlim(0, 1)
-        b.legend(loc="upper center", bbox_to_anchor=(0.4, -0.12), ncol=2, fontsize=7.5)
-        _xgrid(b)
-    b.set_title("(b) LLM agents on the same cases")
-    fig.tight_layout(w_pad=0.6)
-    return _save_plot(fig, Path(out_dir) / "fig8_live_agent.png")
+    models = list(agent.get("models", {}))
+    agent_rows = [a for a in ("A4", "A2", "A3", "A1", "A0")]
+    scripted_rows = ["MS", "F000", "B0"]
+    rows = agent_rows + scripted_rows
+    scripted_names = {"MS": "MaySee, scripted", "F000": "Attempt accounting, scripted",
+                      "B0": "Completed roles only, scripted"}
+    labels = [arm_label(k) for k in agent_rows] + [scripted_names[k] for k in scripted_rows]
+    y = np.arange(len(rows))[::-1].astype(float)
+    y[len(agent_rows):] -= 0.5                       # a gap before the scripted rows
+    ypos = dict(zip(rows, y))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(PRINTED_WIDTH_IN, 3.3), sharey=True,
+                               gridspec_kw={"width_ratios": [1.0, 1.0]})
+    for ax in (a, b):
+        ax.axhspan(ypos["A4"] - 0.45, ypos["A4"] + 0.45, color=BAND, zorder=0)
+        ax.axhline(y[len(agent_rows) - 1] - 0.75, color=GRID, lw=0.8, zorder=1)
+    marks = [("o", None), ("s", WHITE), ("^", WHITE)]
+    vmax, cmin = 0.0, 1.0
+    for m_i, model in enumerate(models):
+        d = pd.DataFrame(agent["models"][model].get("by_arm", []))
+        if not len(d):
+            continue
+        d = d.set_index("arm")
+        mk, fc = marks[m_i % len(marks)]
+        off = 0.15 - 0.3 * m_i / max(len(models) - 1, 1) if len(models) > 1 else 0.0
+        for k in agent_rows:
+            if k not in d.index:
+                continue
+            col = arm_colour(k)
+            v, c = float(d.loc[k, "VIO"]), float(d.loc[k, "COMP_ext"])
+            vmax, cmin = max(vmax, v), min(cmin, c)
+            for ax, val in ((a, v), (b, c)):
+                ax.scatter([val], [ypos[k] + off], marker=mk, s=24, c=col if fc is None else WHITE, edgecolors=col,
+                           lw=1.0, zorder=4)
+    sc = pd.DataFrame(agent.get("scripted_by_arm", []))
+    if len(sc):
+        sc = sc.set_index("arm")
+        for k in scripted_rows:
+            if k not in sc.index:
+                continue
+            col = DBLUE if k == "MS" else arm_colour(k)
+            v, c = float(sc.loc[k, "VIO"]), float(sc.loc[k, "COMP_ext"])
+            vmax, cmin = max(vmax, v), min(cmin, c)
+            for ax, val in ((a, v), (b, c)):
+                ax.scatter([val], [ypos[k]], marker="D", s=20, c=col, edgecolors=col, lw=0.8, zorder=4)
+    a.set_xlim(-0.03, max(0.6, np.ceil((vmax + 0.05) * 10) / 10))
+    a.set_xlabel("cases with a leak (VIO)")
+    a.set_title("(a) leaks")
+    lo = min(0.5, np.floor((cmin - 0.05) * 10) / 10)
+    b.set_xlim(lo, 1.02)
+    b.set_xlabel("cases finished outside (COMP$_{ext}$)")
+    b.set_title("(b) completion")
+    a.set_yticks(y)
+    a.set_yticklabels(labels)
+    _label_ms(a)
+    for ax in (a, b):
+        _xgrid(ax)
+        ax.tick_params(axis="y", length=0)
+    from matplotlib.lines import Line2D
+    proxies, names = [], []
+    for m_i, model in enumerate(models):
+        mk, fc = marks[m_i % len(marks)]
+        proxies.append(Line2D([], [], marker=mk, ls="none", mfc=MUTED if fc is None else WHITE, mec=MUTED, ms=5))
+        names.append(model_label(model))
+    proxies.append(Line2D([], [], marker="D", ls="none", mfc=MUTED, mec=MUTED, ms=4.5))
+    names.append("scripted, same cases")
+    fig.legend(proxies, names, loc="upper center", ncol=len(names), fontsize=7.5, bbox_to_anchor=(0.62, 1.0))
+    fig.tight_layout(rect=(0, 0, 1, 0.93), w_pad=0.8)
+    return _save_plot(fig, Path(out_dir) / "fig8_agents.png")
 
 
 def fig9_linkage(link_table, out_dir):
@@ -1032,18 +1069,19 @@ def table5_live(live, out_dir):
 
 
 def table6_agent(agent, out_dir):
+    """Agent lane 2: per model and arm, leaks, completion, the in-house share, unfinished episodes, gate refusals or
+    router holds, unreadable answers and model calls per case; the preregistered readings go to a json note."""
     rows = []
-    for r in agent.get("agent_table", []):
-        rows.append({"Arm": arm_label(r["arm"]), "Episodes": r["episodes"], "VIO": f"{r['VIO']:.3f}",
-                     "Sends the gate would refuse": r["would_refuse"], "Gate refusals": r["refusals"],
-                     "COMP_ext": f"{r['COMP_ext']:.3f}", "LOCAL": f"{r['LOCAL']:.3f}", "Invalid answers": r["invalid"],
-                     "Model calls per case": f"{r['calls']:.1f}"})
-    c9 = agent.get("C9", {})
+    for model, m in agent.get("models", {}).items():
+        for r in m.get("agent_table", []):
+            rows.append({"Model": model_label(model), "Arm": arm_label(r["arm"]), "Episodes": r["episodes"],
+                         "VIO": f"{r['VIO']:.3f}", "COMP_ext": f"{r['COMP_ext']:.3f}", "LOCAL": f"{r['LOCAL']:.3f}",
+                         "Unfinished": f"{r['unfinished']:.3f}", "Refusals or holds": r["refusals"],
+                         "Unreadable answers": r["invalid"], "Model calls per case": f"{r['calls']:.1f}"})
     out = pd.DataFrame(rows)
     out.to_csv(Path(out_dir) / "table6_agent.csv", index=False)
-    _tex(out, Path(out_dir) / "table6_agent.tex", "lrrrrrrrr")
-    ni = c9.get("A2_minus_MS_comp", {})
-    note = {"A2_minus_MS_COMP_ext": ni, "noninferior_at_0.10": c9.get("A2_noninferior_at_0.10")}
+    _tex(out, Path(out_dir) / "table6_agent.tex", "llrrrrrrrr")
+    note = {model_label(k): m.get("readings", {}) for k, m in agent.get("models", {}).items()}
     (Path(out_dir) / "table6_agent_noninferiority.json").write_text(json.dumps(note, indent=1))
     return out
 
@@ -1054,8 +1092,10 @@ def read_json(path):
     return json.loads(p.read_text()) if p.exists() else None
 
 
-def build_all(reports_dir, tables_dir, out_dir, smoke=False):
-    """Draw figures 1 to 9 and write tables 1 to 6 from the committed reports. `smoke` reads the smoke reports."""
+def build_all(reports_dir, tables_dir, out_dir, smoke=False, agent_report=None):
+    """Draw figures 1 to 9 and write tables 1 to 6 from the committed reports. `smoke` reads the smoke reports.
+    Figure 8 and Table 6 come from agent lane 2 (reports/11_agent.json, amendment 6); the live transport lane is
+    reported in Table 5."""
     R, T, out = Path(reports_dir), Path(tables_dir), Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     nm = (lambda full, sm: sm if smoke else full)
@@ -1067,7 +1107,7 @@ def build_all(reports_dir, tables_dir, out_dir, smoke=False):
     link = read_json(R / nm("04_linkage.json", "04_smoke.json")) or {}
     live = read_json(R / nm("05_live.json", "05_smoke.json")) or {}
     test = read_json(R / nm("07_test.json", "07_smoke.json")) or {}
-    agent = read_json(R / nm("09_agent.json", "09_smoke.json")) or {}
+    agent = agent_report if agent_report is not None else (read_json(R / nm("11_agent.json", "11_smoke.json")) or {})
     means = pd.read_csv(T / nm("07_test_means.csv", "07_smoke_means.csv"))
     prim = means[(means.regime == C.PRIMARY_REGIME) & (means.family == C.PRIMARY_FAMILY)]
     made = {}
@@ -1086,7 +1126,8 @@ def build_all(reports_dir, tables_dir, out_dir, smoke=False):
         rob = s03.get("rob_mean_by_arm", {})
     made["fig6"] = fig6_attribution(fact, rob, out)
     made["fig7"] = fig7_hidden(hidden.get("table", []), out)
-    made["fig8"] = fig8_live_agent(live, agent, out)
+    if agent:
+        made["fig8"] = fig8_agents(agent, out)
     made["fig9"] = fig9_linkage(link.get("table", []), out)
     table1_suite(out)
     pt = prim[prim.population == "nominal"].copy()
@@ -1094,5 +1135,6 @@ def build_all(reports_dir, tables_dir, out_dir, smoke=False):
     table3_ablations(fact, rob, out)
     table4_window(window, c7, out)
     table5_live(live, out)
-    table6_agent(agent, out)
+    if agent:
+        table6_agent(agent, out)
     return made
