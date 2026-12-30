@@ -53,6 +53,7 @@ class Engine:
         self.protected = FAM.protected_fields(family)
         self.T_dl = C.T_DEADLINE[family]
         self.static_map = PL.static_assignment(topo, family) if spec.static else None
+        self.memo: dict = {}      # planner memo: keys are (state, role, availability), valid for every case
 
     # ------------------------------------------------------------------ views and the gate
     def _view(self, L: Ledger) -> dict[str, frozenset]:
@@ -118,7 +119,7 @@ class Engine:
         attempt_no = {r: 0 for r in range(self.k)}
         restrict_role: dict[int, frozenset] = {}
         force_hold = False
-        memo: dict = {}
+        memo = self.memo
 
         def fields_for(role: int) -> frozenset:
             f = FAM.fields_of(self.family, role)

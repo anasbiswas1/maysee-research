@@ -200,3 +200,18 @@ def test_topology_scarcity_rule():
             assert len(served) == 2 and len({e.declared for e in served}) == 2
             for j in range(FAM.n_roles(fam)):
                 assert len({e.declared for e in topo.by_role(j)}) >= 2
+
+
+# ----------------------------------------------------------------------------- gate G0 machinery
+def test_oracle_enumeration_small():
+    from maysee import oracle as O
+    for phi in (frozenset("xy"), frozenset("xyz")):
+        r = O.enumerate_worlds(forbidden=(phi,), max_len=2)
+        assert r["agree"] and r["necessity_holds"] and r["decisions"] > 0
+
+
+def test_review_fixtures():
+    from maysee import oracle as O
+    assert O.review_counterexample()["reproduces"]
+    assert O.review_paths_fixture()["as_expected"]
+    assert O.exclusive_receipt_limit()["union_is_conservative"]

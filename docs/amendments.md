@@ -37,3 +37,17 @@ that triggered it, what was decided and why.
   calibrates w* at case level.
 - Time constants as in plan v2, Section 14: deadline 12 steps (16 for W3), hold budget 3,
   retry cap 2, late window 1, local cost 5.
+
+## Amendment 1 (notebook 01, 30 December 2026): static route rule, caching, gate G0
+
+- Baseline B2's fixed route is now chosen as plan v2, Section 7 says: by the tolerance rule on the
+  initial topology (a fixed route survives the loss of a boundary exactly when it does not use it,
+  so routes using fewer boundaries come first), then the lowest cost. Notebook 00 chose the
+  cheapest valid route; the B2 numbers in reports/00_engine_preview.json are superseded.
+- The planner memo is shared by the cases of one batch (its keys are the state, the role and the
+  availability, which do not depend on the case); 640 stress runs gave identical decisions and
+  outcomes with a per-case memo. Parsed cases and topologies are cached in memory, so Drive is
+  read once per batch rather than once per arm. Neither change alters any decision.
+- Gate G0 is computed in notebook 01 from the module `oracle.py` (world enumeration, the exclusive
+  receipt limit, the soundness fuzz, the exhaustive tiny-topology check of Proposition 2, and the
+  two review fixtures) together with an engine sweep over every regime and family.

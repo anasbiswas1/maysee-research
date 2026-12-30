@@ -1,0 +1,8 @@
+{
+ "decisions_checked": 2451288,
+ "fuzz_events": 232140,
+ "gate_G0": true,
+ "next": "notebook 02: every arm on every regime and family, development seeds, both populations; gate G1",
+ "sweep_runs_per_arm": 54000,
+ "tiny_topologies": 3087
+}

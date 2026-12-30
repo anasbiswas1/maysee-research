@@ -20,6 +20,8 @@ from .faults import FaultSchedule
 
 CASES_DIR = C.DATA / "suite" / "cases"
 TOPO_DIR = C.DATA / "suite" / "topologies"
+_CASES_CACHE: dict = {}
+_TOPO_CACHE: dict = {}
 
 
 def horizon(family: str) -> int:
@@ -31,25 +33,40 @@ def cases_path(family: str, seed: int, idx: int) -> Path:
 
 
 def load_cases(family: str, seed: int, idx: int) -> list[dict]:
+    """Read-only list of the batch's cases (cached in memory after the first read)."""
+    key = (family, seed, idx)
+    if key in _CASES_CACHE:
+        return _CASES_CACHE[key]
     p = cases_path(family, seed, idx)
     if p.exists():
-        return json.loads(p.read_text())
-    cs = CS.build_batch(family, seed, idx)
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(cs))
+        cs = json.loads(p.read_text())
+    else:
+        cs = CS.build_batch(family, seed, idx)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(cs))
+    _CASES_CACHE[key] = cs
     return cs
 
 
 def topology(regime: str, family: str, seed: int, idx: int, hidden_share: float = 0.0,
              tagging: str = "none") -> W.Topology:
-    """The base topology (no hidden sharing, no tags) is stored; variants are derived in memory."""
+    """The base topology (no hidden sharing, no tags) is stored; variants are derived in memory.
+    A fresh Topology object is returned on every call (callers may change tags)."""
+    base = hidden_share == 0.0 and tagging == "none"
+    key = (regime, family, seed, idx)
+    if base and key in _TOPO_CACHE:
+        return W.Topology.from_json(_TOPO_CACHE[key])
     p = TOPO_DIR / f"{regime}_{family}_s{seed}_t{idx}.json"
-    if p.exists() and hidden_share == 0.0 and tagging == "none":
-        return W.Topology.from_json(json.loads(p.read_text()))
+    if p.exists() and base:
+        d = json.loads(p.read_text())
+        _TOPO_CACHE[key] = d
+        return W.Topology.from_json(d)
     topo = W.build_topology(regime, family, seed, idx, hidden_share, tagging)
-    if hidden_share == 0.0 and tagging == "none":
+    if base:
+        d = topo.to_json()
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps(topo.to_json()))
+        p.write_text(json.dumps(d))
+        _TOPO_CACHE[key] = d
     return topo
 
 

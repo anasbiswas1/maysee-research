@@ -1,0 +1,133 @@
+{
+ "attacker": {
+  "B1_no_id": 0.0,
+  "B1_shared_id": 1.0,
+  "MS_no_id": 0.0,
+  "MS_shared_id": 0.0
+ },
+ "bad_topologies": [],
+ "checks": {
+  "attacker_sanity": true,
+  "blind_spot_arms_violate": true,
+  "enumeration_pair_agree_and_necessity": true,
+  "enumeration_triple_agree_and_necessity": true,
+  "exclusive_receipt_limit_reproduced": true,
+  "fuzz_T_inside_S": true,
+  "ledger_control_matches": true,
+  "proposition2_tiny_topologies": true,
+  "review_counterexample_reproduced": true,
+  "review_paths_fixture": true,
+  "safe_arms_zero_violations_and_sound": true,
+  "topologies_valid": true
+ },
+ "enumeration_pair": {
+  "admitted": 626196,
+  "agree": true,
+  "decisions": 1137164,
+  "disagree_gate_H": 0,
+  "disagree_gate_oracle": 0,
+  "forbidden": [
+   [
+    "x",
+    "y"
+   ]
+  ],
+  "histories": 47989,
+  "max_len": 3,
+  "necessity_holds": true,
+  "rejected": 510968,
+  "safe_histories": 40613,
+  "witnesses": 510968
+ },
+ "enumeration_triple": {
+  "admitted": 889884,
+  "agree": true,
+  "decisions": 1314124,
+  "disagree_gate_H": 0,
+  "disagree_gate_oracle": 0,
+  "forbidden": [
+   [
+    "x",
+    "y",
+    "z"
+   ]
+  ],
+  "histories": 47989,
+  "max_len": 3,
+  "necessity_holds": true,
+  "rejected": 424240,
+  "safe_histories": 46933,
+  "witnesses": 424240
+ },
+ "exclusive_receipt_limit": {
+  "gate_admits": false,
+  "safe_in_fact": true,
+  "union_is_conservative": true
+ },
+ "fuzz": {
+  "events": 232140,
+  "traces": 20000,
+  "violations_of_T_in_S": 0
+ },
+ "gate": "G0",
+ "passed": true,
+ "proposition2": {
+  "W1": {
+   "completed_when_feasible": 298,
+   "feasible": 298,
+   "holds": true,
+   "instances": 343,
+   "not_external_when_infeasible": 45,
+   "violations": 0
+  },
+  "W2": {
+   "completed_when_feasible": 298,
+   "feasible": 298,
+   "holds": true,
+   "instances": 343,
+   "not_external_when_infeasible": 45,
+   "violations": 0
+  },
+  "W3": {
+   "completed_when_feasible": 1924,
+   "feasible": 1924,
+   "holds": true,
+   "instances": 2401,
+   "not_external_when_infeasible": 477,
+   "violations": 0
+  }
+ },
+ "review_counterexample": {
+  "b2_outcome": "LOCAL",
+  "b2_static_map": {
+   "0": "A",
+   "1": "B",
+   "2": "A"
+  },
+  "fixed_route_B1_A2_C1_finishes": true,
+  "ms_first_choice": "A1",
+  "ms_outcome": "LOCAL",
+  "ms_violation": false,
+  "reproduces": true,
+  "tolerance_after_id": {
+   "A1": 2,
+   "B1": 1
+  }
+ },
+ "review_paths_fixture": {
+  "as_expected": true,
+  "count_first_picks": "iB",
+  "detail": {
+   "iA": {
+    "paths": 3,
+    "tolerance": 3
+   },
+   "iB": {
+    "paths": 5,
+    "tolerance": 1
+   }
+  },
+  "tolerance_first_picks": "iA"
+ },
+ "topologies_checked": 1800
+}

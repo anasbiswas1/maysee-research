@@ -118,7 +118,9 @@ def choose(topo: Topology, family: str, S: dict[str, frozenset], j: int, V: froz
 
 def static_assignment(topo: Topology, family: str) -> dict[int, str] | None:
     """Baseline B2: one boundary per role chosen in advance on the initial topology, distinct
-    boundaries for every conflicting role pair, cheapest valid assignment. Returns role -> boundary."""
+    boundaries for every conflicting role pair, chosen by the same tolerance rule as MaySee (a
+    fixed route survives the loss of a boundary exactly when it does not use it, so the rule
+    prefers routes that use fewer boundaries), then the lowest cost. Returns role -> boundary."""
     k = FAM.n_roles(family)
     pairs = FAM.conflicting_role_pairs(family)
     options = []
@@ -133,8 +135,10 @@ def static_assignment(topo: Topology, family: str) -> dict[int, str] | None:
             cost = 0.0
             for jj, b in chosen.items():
                 cost += min(e.cost for e in topo.external() if jj in e.caps and e.declared == b)
-            if best is None or cost < best[0]:
-                best = (cost, dict(chosen))
+            tol = len(topo.boundaries) - len(set(chosen.values()))
+            key = (-tol, cost, tuple(chosen[i] for i in range(k)))
+            if best is None or key < best[0]:
+                best = (key, dict(chosen))
             return
         for b in options[j]:
             if any(chosen.get(i) == b for i, jj in pairs if jj == j) or any(chosen.get(jj) == b for i, jj in pairs if i == j):

@@ -1,0 +1,173 @@
+{
+ "arms": {
+  "B0": {
+   "false_clears": 0,
+   "runs": 54000,
+   "unsound": 0,
+   "violations": 1514
+  },
+  "B1": {
+   "false_clears": 0,
+   "runs": 54000,
+   "unsound": 0,
+   "violations": 53936
+  },
+  "B2": {
+   "false_clears": 0,
+   "runs": 54000,
+   "unsound": 0,
+   "violations": 0
+  },
+  "B4a": {
+   "false_clears": 0,
+   "runs": 54000,
+   "unsound": 0,
+   "violations": 71
+  },
+  "B4b": {
+   "false_clears": 0,
+   "runs": 54000,
+   "unsound": 0,
+   "violations": 0
+  },
+  "B5a": {
+   "false_clears": 0,
+   "runs": 54000,
+   "unsound": 0,
+   "violations": 0
+  },
+  "B5s": {
+   "false_clears": 0,
+   "runs": 54000,
+   "unsound": 0,
+   "violations": 1444
+  },
+  "B6": {
+   "false_clears": 0,
+   "runs": 54000,
+   "unsound": 0,
+   "violations": 0
+  },
+  "F000": {
+   "false_clears": 0,
+   "runs": 54000,
+   "unsound": 0,
+   "violations": 0
+  },
+  "F001": {
+   "false_clears": 0,
+   "runs": 54000,
+   "unsound": 0,
+   "violations": 0
+  },
+  "F010": {
+   "false_clears": 0,
+   "runs": 54000,
+   "unsound": 0,
+   "violations": 0
+  },
+  "F011": {
+   "false_clears": 0,
+   "runs": 54000,
+   "unsound": 0,
+   "violations": 0
+  },
+  "F100": {
+   "false_clears": 0,
+   "runs": 54000,
+   "unsound": 0,
+   "violations": 0
+  },
+  "F101": {
+   "false_clears": 0,
+   "runs": 54000,
+   "unsound": 0,
+   "violations": 0
+  },
+  "F110": {
+   "false_clears": 0,
+   "runs": 54000,
+   "unsound": 0,
+   "violations": 0
+  },
+  "F111": {
+   "false_clears": 0,
+   "runs": 54000,
+   "unsound": 0,
+   "violations": 0
+  },
+  "LEDGER": {
+   "false_clears": 0,
+   "runs": 54000,
+   "unsound": 0,
+   "violations": 0
+  },
+  "MS": {
+   "false_clears": 0,
+   "runs": 54000,
+   "unsound": 0,
+   "violations": 0
+  },
+  "MS_W": {
+   "false_clears": 232,
+   "runs": 54000,
+   "unsound": 195,
+   "violations": 31
+  },
+  "MS_cost": {
+   "false_clears": 0,
+   "runs": 54000,
+   "unsound": 0,
+   "violations": 0
+  },
+  "MS_count": {
+   "false_clears": 0,
+   "runs": 54000,
+   "unsound": 0,
+   "violations": 0
+  }
+ },
+ "blind_spot_by_variant": {
+  "V0": {
+   "runs": 1000,
+   "violations": 0
+  },
+  "V1": {
+   "runs": 1000,
+   "violations": 2
+  },
+  "V2": {
+   "runs": 1000,
+   "violations": 152
+  },
+  "V3": {
+   "runs": 1000,
+   "violations": 2
+  }
+ },
+ "families": [
+  "W1",
+  "W2",
+  "W3"
+ ],
+ "regimes": [
+  "B3_short_none",
+  "B3_short_all",
+  "B3_long_none",
+  "B3_long_all",
+  "B4_short_none",
+  "B4_short_all",
+  "B4_long_none",
+  "B4_long_all",
+  "B6_short_none",
+  "B6_short_all",
+  "B6_long_none",
+  "B6_long_all"
+ ],
+ "seed": 11,
+ "topologies": [
+  0,
+  1,
+  2
+ ]
+}
