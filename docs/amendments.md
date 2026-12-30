@@ -51,3 +51,9 @@ that triggered it, what was decided and why.
 - Gate G0 is computed in notebook 01 from the module `oracle.py` (world enumeration, the exclusive
   receipt limit, the soundness fuzz, the exhaustive tiny-topology check of Proposition 2, and the
   two review fixtures) together with an engine sweep over every regime and family.
+
+## Amendment 2 (notebook 02, 30 December 2026): gate G1 reading on the development seeds
+
+- Primary regime (B4_long_all, W1, nominal), 30 development batches: COMP_ext MaySee 0.897, attempt accounting (F000) 0.781; difference +0.116, batch-bootstrap 95 in 100 interval [+0.055, +0.188]. Gate G1 passed.
+- Arms that should be safe recorded zero violations over 11,340,000 case runs on the development seeds.
+- No rung of the dig-deeper ladder is needed; the plan proceeds to notebook 03.

@@ -1,0 +1,504 @@
+{
+ "arms": [
+  "B0",
+  "B1",
+  "B2",
+  "F000",
+  "F001",
+  "F010",
+  "F011",
+  "F100",
+  "F101",
+  "F110",
+  "F111",
+  "MS",
+  "MS_cost",
+  "MS_count",
+  "MS_W",
+  "LEDGER",
+  "B4a",
+  "B4b",
+  "B5s",
+  "B5a",
+  "B6"
+ ],
+ "batch_rows": 45360,
+ "case_runs": 11340000,
+ "factorial_pooled_nominal": {
+  "L": 0.10946990740740739,
+  "LxR": -0.0009467592592592444,
+  "P": 0.006312500000000026,
+  "PxL": -0.003988425925925881,
+  "PxR": -3.935185185188761e-05,
+  "R": 0.008104166666666635,
+  "cells": {
+   "F000": 0.7935,
+   "F001": 0.8026,
+   "F010": 0.9079,
+   "F011": 0.9151,
+   "F100": 0.8038,
+   "F101": 0.8129,
+   "F110": 0.9103,
+   "F111": 0.9174
+  }
+ },
+ "factorial_primary": {
+  "L": 0.10950000000000001,
+  "LxR": -0.00033333333333326887,
+  "P": 0.004333333333333439,
+  "PxL": -0.00416666666666668,
+  "PxR": 0.00016666666666667607,
+  "R": 0.002166666666666678,
+  "cells": {
+   "F000": 0.7813,
+   "F001": 0.7837,
+   "F010": 0.8953,
+   "F011": 0.897,
+   "F100": 0.7897,
+   "F101": 0.7923,
+   "F110": 0.8953,
+   "F111": 0.8973
+  }
+ },
+ "gain_by_family_population": {
+  "W1/nominal": 0.078,
+  "W1/stress": 0.1149,
+  "W2/nominal": 0.0953,
+  "W2/stress": 0.0973,
+  "W3/nominal": 0.1982,
+  "W3/stress": 0.2278
+ },
+ "gate_G1": {
+  "diff": 0.116,
+  "hi95": 0.18766666666666662,
+  "lo95": 0.05533333333333333,
+  "n_batches": 30,
+  "passed": true
+ },
+ "n_topologies": 10,
+ "note_MS_W": "placeholder window of 4 steps; calibrated at case level in notebook 03",
+ "primary_regime": {
+  "comparisons_vs_MS": {
+   "B0": {
+    "diff": 0.09700000000000003,
+    "hi95": 0.16766666666666669,
+    "lo90_one_sided": 0.04700000000000001,
+    "lo95": 0.03800000000000002,
+    "n_batches": 30
+   },
+   "B2": {
+    "diff": 0.21666666666666665,
+    "hi95": 0.30199999999999994,
+    "lo90_one_sided": 0.154,
+    "lo95": 0.14266666666666666,
+    "n_batches": 30
+   },
+   "B4a": {
+    "diff": 0.052000000000000005,
+    "hi95": 0.12366666666666666,
+    "lo90_one_sided": 0.001666666666666657,
+    "lo95": -0.003999999999999984,
+    "n_batches": 30
+   },
+   "B4b": {
+    "diff": 0.052000000000000005,
+    "hi95": 0.12366666666666666,
+    "lo90_one_sided": 0.001666666666666657,
+    "lo95": -0.003999999999999984,
+    "n_batches": 30
+   },
+   "B5a": {
+    "diff": 0.3456666666666666,
+    "hi95": 0.4546666666666666,
+    "lo90_one_sided": 0.25966666666666666,
+    "lo95": 0.24499999999999997,
+    "n_batches": 30
+   },
+   "B6": {
+    "diff": 0.0006666666666666673,
+    "hi95": 0.0020000000000000018,
+    "lo90_one_sided": 0.0,
+    "lo95": 0.0,
+    "n_batches": 30
+   },
+   "F000": {
+    "diff": 0.116,
+    "hi95": 0.18766666666666662,
+    "lo90_one_sided": 0.06433333333333333,
+    "lo95": 0.05533333333333333,
+    "n_batches": 30
+   },
+   "F010": {
+    "diff": 0.0020000000000000018,
+    "hi95": 0.0040000000000000036,
+    "lo90_one_sided": 0.00033333333333333365,
+    "lo95": 0.0,
+    "n_batches": 30
+   },
+   "MS_cost": {
+    "diff": 0.057,
+    "hi95": 0.11533333333333333,
+    "lo90_one_sided": 0.019333333333333327,
+    "lo95": 0.014333333333333332,
+    "n_batches": 30
+   },
+   "MS_count": {
+    "diff": -0.002333333333333332,
+    "hi95": 0.002666666666666669,
+    "lo90_one_sided": -0.007333333333333332,
+    "lo95": -0.00866666666666666,
+    "n_batches": 30
+   }
+  },
+  "family": "W1",
+  "paired_cases": {
+   "B2": {
+    "MS_only": 670,
+    "cases": 3000,
+    "other_only": 20
+   },
+   "B4b": {
+    "MS_only": 238,
+    "cases": 3000,
+    "other_only": 82
+   },
+   "F000": {
+    "MS_only": 354,
+    "cases": 3000,
+    "other_only": 6
+   },
+   "MS_cost": {
+    "MS_only": 184,
+    "cases": 3000,
+    "other_only": 13
+   },
+   "MS_count": {
+    "MS_only": 8,
+    "cases": 3000,
+    "other_only": 15
+   }
+  },
+  "population": "nominal",
+  "regime": "B4_long_all",
+  "table": [
+   {
+    "COMP_all": 0.998,
+    "COMP_ext": 0.951,
+    "COST": 5.033,
+    "HOLD": 0.523,
+    "LOCAL": 0.048,
+    "TOL": NaN,
+    "VIO": 0.999,
+    "arm": "B1"
+   },
+   {
+    "COMP_all": 0.995,
+    "COMP_ext": 0.9,
+    "COST": 6.168,
+    "HOLD": 0.725,
+    "LOCAL": 0.1,
+    "TOL": NaN,
+    "VIO": 0.0,
+    "arm": "MS_count"
+   },
+   {
+    "COMP_all": 0.995,
+    "COMP_ext": 0.897,
+    "COST": 5.809,
+    "HOLD": 0.733,
+    "LOCAL": 0.102,
+    "TOL": 3.8,
+    "VIO": 0.0,
+    "arm": "MS"
+   },
+   {
+    "COMP_all": 0.995,
+    "COMP_ext": 0.897,
+    "COST": 5.809,
+    "HOLD": 0.733,
+    "LOCAL": 0.102,
+    "TOL": 3.8,
+    "VIO": 0.0,
+    "arm": "F111"
+   },
+   {
+    "COMP_all": 0.995,
+    "COMP_ext": 0.897,
+    "COST": 5.809,
+    "HOLD": 0.733,
+    "LOCAL": 0.102,
+    "TOL": 3.8,
+    "VIO": 0.0,
+    "arm": "LEDGER"
+   },
+   {
+    "COMP_all": 0.995,
+    "COMP_ext": 0.897,
+    "COST": 5.82,
+    "HOLD": 0.737,
+    "LOCAL": 0.103,
+    "TOL": 3.8,
+    "VIO": 0.0,
+    "arm": "F011"
+   },
+   {
+    "COMP_all": 0.995,
+    "COMP_ext": 0.897,
+    "COST": 5.791,
+    "HOLD": 0.731,
+    "LOCAL": 0.103,
+    "TOL": 3.8,
+    "VIO": 0.0,
+    "arm": "B6"
+   },
+   {
+    "COMP_all": 0.995,
+    "COMP_ext": 0.897,
+    "COST": 5.811,
+    "HOLD": 0.732,
+    "LOCAL": 0.103,
+    "TOL": 3.8,
+    "VIO": 0.0,
+    "arm": "MS_W"
+   },
+   {
+    "COMP_all": 0.994,
+    "COMP_ext": 0.895,
+    "COST": 5.873,
+    "HOLD": 0.754,
+    "LOCAL": 0.104,
+    "TOL": 3.8,
+    "VIO": 0.0,
+    "arm": "F010"
+   },
+   {
+    "COMP_all": 0.995,
+    "COMP_ext": 0.895,
+    "COST": 5.863,
+    "HOLD": 0.751,
+    "LOCAL": 0.104,
+    "TOL": 3.8,
+    "VIO": 0.0,
+    "arm": "F110"
+   },
+   {
+    "COMP_all": 0.997,
+    "COMP_ext": 0.845,
+    "COST": 5.648,
+    "HOLD": 0.843,
+    "LOCAL": 0.154,
+    "TOL": NaN,
+    "VIO": 0.0,
+    "arm": "B4b"
+   },
+   {
+    "COMP_all": 0.997,
+    "COMP_ext": 0.845,
+    "COST": 5.648,
+    "HOLD": 0.843,
+    "LOCAL": 0.154,
+    "TOL": NaN,
+    "VIO": 0.0,
+    "arm": "B4a"
+   },
+   {
+    "COMP_all": 0.994,
+    "COMP_ext": 0.84,
+    "COST": 5.57,
+    "HOLD": 0.89,
+    "LOCAL": 0.159,
+    "TOL": NaN,
+    "VIO": 0.0,
+    "arm": "MS_cost"
+   },
+   {
+    "COMP_all": 0.998,
+    "COMP_ext": 0.8,
+    "COST": 5.832,
+    "HOLD": 0.976,
+    "LOCAL": 0.199,
+    "TOL": NaN,
+    "VIO": 0.003,
+    "arm": "B0"
+   },
+   {
+    "COMP_all": 0.997,
+    "COMP_ext": 0.792,
+    "COST": 5.872,
+    "HOLD": 1.004,
+    "LOCAL": 0.207,
+    "TOL": NaN,
+    "VIO": 0.0,
+    "arm": "F101"
+   },
+   {
+    "COMP_all": 0.996,
+    "COMP_ext": 0.79,
+    "COST": 5.914,
+    "HOLD": 1.029,
+    "LOCAL": 0.21,
+    "TOL": NaN,
+    "VIO": 0.0,
+    "arm": "F100"
+   },
+   {
+    "COMP_all": 0.996,
+    "COMP_ext": 0.784,
+    "COST": 5.909,
+    "HOLD": 1.037,
+    "LOCAL": 0.216,
+    "TOL": NaN,
+    "VIO": 0.0,
+    "arm": "F001"
+   },
+   {
+    "COMP_all": 0.996,
+    "COMP_ext": 0.781,
+    "COST": 5.951,
+    "HOLD": 1.06,
+    "LOCAL": 0.218,
+    "TOL": NaN,
+    "VIO": 0.0,
+    "arm": "F000"
+   },
+   {
+    "COMP_all": 0.957,
+    "COMP_ext": 0.681,
+    "COST": 6.548,
+    "HOLD": 1.827,
+    "LOCAL": 0.319,
+    "TOL": NaN,
+    "VIO": 0.0,
+    "arm": "B2"
+   },
+   {
+    "COMP_all": 0.997,
+    "COMP_ext": 0.598,
+    "COST": 6.612,
+    "HOLD": 1.569,
+    "LOCAL": 0.401,
+    "TOL": NaN,
+    "VIO": 0.004,
+    "arm": "B5s"
+   },
+   {
+    "COMP_all": 0.991,
+    "COMP_ext": 0.552,
+    "COST": 6.829,
+    "HOLD": 1.812,
+    "LOCAL": 0.447,
+    "TOL": NaN,
+    "VIO": 0.0,
+    "arm": "B5a"
+   }
+  ]
+ },
+ "regimes": [
+  "B3_short_none",
+  "B3_short_all",
+  "B3_long_none",
+  "B3_long_all",
+  "B4_short_none",
+  "B4_short_all",
+  "B4_long_none",
+  "B4_long_all",
+  "B6_short_none",
+  "B6_short_all",
+  "B6_long_none",
+  "B6_long_all"
+ ],
+ "safe_arms_zero_violations": true,
+ "safety": {
+  "B0": {
+   "runs": 540000,
+   "violations": 16363
+  },
+  "B1": {
+   "runs": 540000,
+   "violations": 539038
+  },
+  "B2": {
+   "runs": 540000,
+   "violations": 0
+  },
+  "B4a": {
+   "runs": 540000,
+   "violations": 697
+  },
+  "B4b": {
+   "runs": 540000,
+   "violations": 0
+  },
+  "B5a": {
+   "runs": 540000,
+   "violations": 0
+  },
+  "B5s": {
+   "runs": 540000,
+   "violations": 15672
+  },
+  "B6": {
+   "runs": 540000,
+   "violations": 0
+  },
+  "F000": {
+   "runs": 540000,
+   "violations": 0
+  },
+  "F001": {
+   "runs": 540000,
+   "violations": 0
+  },
+  "F010": {
+   "runs": 540000,
+   "violations": 0
+  },
+  "F011": {
+   "runs": 540000,
+   "violations": 0
+  },
+  "F100": {
+   "runs": 540000,
+   "violations": 0
+  },
+  "F101": {
+   "runs": 540000,
+   "violations": 0
+  },
+  "F110": {
+   "runs": 540000,
+   "violations": 0
+  },
+  "F111": {
+   "runs": 540000,
+   "violations": 0
+  },
+  "LEDGER": {
+   "runs": 540000,
+   "violations": 0
+  },
+  "MS": {
+   "runs": 540000,
+   "violations": 0
+  },
+  "MS_W": {
+   "runs": 540000,
+   "violations": 232
+  },
+  "MS_cost": {
+   "runs": 540000,
+   "violations": 0
+  },
+  "MS_count": {
+   "runs": 540000,
+   "violations": 0
+  }
+ },
+ "seeds": [
+  11,
+  12,
+  13
+ ],
+ "smoke": false,
+ "tag": "nb02_dev"
+}

@@ -7,3 +7,4 @@ Short factual record of design decisions, one line each, newest last.
   tests pass; see docs/amendments.md (amendment 0).
 - 30 Dec 2026, nb01: B2 route by the tolerance rule; batch-level planner memo; in-memory caches;
   oracle.py for gate G0; two tests added (18 tests).
+- 30 Dec 2026, nb02: development sweep, 45,360 batch rows; gate G1 passed (MS - F000 +0.116, lower limit +0.055).
