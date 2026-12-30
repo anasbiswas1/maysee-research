@@ -57,3 +57,10 @@ that triggered it, what was decided and why.
 - Primary regime (B4_long_all, W1, nominal), 30 development batches: COMP_ext MaySee 0.897, attempt accounting (F000) 0.781; difference +0.116, batch-bootstrap 95 in 100 interval [+0.055, +0.188]. Gate G1 passed.
 - Arms that should be safe recorded zero violations over 11,340,000 case runs on the development seeds.
 - No rung of the dig-deeper ladder is needed; the plan proceeds to notebook 03.
+
+## Amendment 3 (notebook 03, 30 December 2026): B6 on the declared map, calibration seeds, the window
+
+- Baseline B6 knows which attempts were received but uses the declared map, so under hidden sharing it differs from MaySee only in knowing receipts; with no hidden sharing its decisions equal notebook 02's.
+- The settlement-window certificate uses an independent calibration split (seeds 31 to 35) and one case per batch as the unit, because cases inside a batch share a topology and an outage process; 900 units in the six lookup regimes and three families; loss = any clearance of an attempt that was in fact received.
+- Selected window w* = 2.25 steps (alpha 0.05, delta 0.1); frozen in docs/settlement_window.json for the test evaluation.
+- Factorial on the development seeds, primary regime: lookahead +0.110 [+0.052, +0.185], pre-send clearing +0.004, late-reply recovery +0.002; pooled nominal: L +0.109, P +0.006, R +0.008.

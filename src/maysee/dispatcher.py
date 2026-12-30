@@ -63,7 +63,7 @@ class Engine:
         if g == "confirmed":
             return L.possible(confirmed_only=True)
         if g == "truth":
-            return L.truth()
+            return L.received_declared()
         return {}
 
     def _admit(self, L: Ledger, S, fields: frozenset, beta: frozenset) -> bool:
@@ -88,13 +88,13 @@ class Engine:
     def _advance(self, L: Ledger, t: int, counters: dict) -> None:
         sp = self.spec
         for a in L.open_attempts():
-            if a.late and sp.late_recovery and t >= a.t_send + 1 + C.W_LATE:
+            if sp.late_recovery and t >= a.t_send + 1 + C.W_LATE and self.sched.late_reply(a, t):
                 L.confirm(a, "late_reply", result=True)
                 counters["n_late"] += 1
                 continue
             if sp.use_lookup and self.topo.endpoints[a.endpoint].lookup:
                 counters["n_lookups"] += 1
-                if a.received and t >= a.t_send + a.G:
+                if self.sched.lookup(a, t) == "RECEIVED":
                     L.confirm(a, "lookup", result=True)
                 elif sp.w_set is not None and t >= a.t_send + sp.w_set:
                     L.clear(a, "lookup_clear")
@@ -204,13 +204,13 @@ class Engine:
                 if t < self.T_dl:                           # wait for a late reply
                     t += C.W_LATE
                     held += C.W_LATE
-                    if a.late and sp.late_recovery:
+                    if sp.late_recovery and self.sched.late_reply(a, t):
                         L.confirm(a, "late_reply", result=True)
                         cnt["n_late"] += 1
                         resolved = True
                 if not resolved and sp.use_lookup and self.topo.endpoints[chosen].lookup and t < self.T_dl:
                     cnt["n_lookups"] += 1                   # one immediate lookup to confirm receipt
-                    if a.received and t >= a.t_send + a.G:
+                    if self.sched.lookup(a, t) == "RECEIVED":
                         L.confirm(a, "lookup", result=True)
                         resolved = True
                     elif sp.w_set is not None and t >= a.t_send + sp.w_set:

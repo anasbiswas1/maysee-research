@@ -31,6 +31,8 @@ class Attempt:
     G: float = 0.0
     resolved_by: str | None = None
     result_available: bool = False  # the role's output is in hand (reply, late reply or lookup)
+    aid: str | None = None          # live lane: the request id sent in the X-Attempt header
+    key_live: str | None = None     # live lane: the idempotency key the provider indexes
 
 
 @dataclass
@@ -54,6 +56,8 @@ class Ledger:
         a.received = bool(draw["received"])
         a.late = bool(draw["late"])
         a.G = float(draw["G"])
+        a.aid = draw.get("aid")
+        a.key_live = draw.get("key_live")
         if a.outcome == EV.OK:
             a.status, a.result_available, a.resolved_by = CONFIRMED, True, "reply"
         elif a.outcome == EV.FAILPRE:
@@ -89,6 +93,16 @@ class Ledger:
             if a.received:
                 for f in a.fields:
                     out.setdefault(f, set()).add(self.topo.true_boundary(a.endpoint))
+        return {f: frozenset(v) for f, v in out.items()}
+
+    def received_declared(self) -> dict[str, frozenset]:
+        """Baseline B6's view: the attempts in fact received, on the declared (lifted) map, so that
+        B6 differs from MaySee only in knowing receipts, not in knowing the true map."""
+        out: dict[str, set] = {}
+        for a in self.attempts:
+            if a.received:
+                for f in a.fields:
+                    out.setdefault(f, set()).update(self.topo.lifted(a.endpoint))
         return {f: frozenset(v) for f, v in out.items()}
 
     def recipient_view(self) -> dict[str, frozenset]:

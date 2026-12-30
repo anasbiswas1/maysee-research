@@ -57,6 +57,7 @@ N_CASES = 100          # candidates per batch
 N_TOPOLOGIES = 10      # topologies per regime and seed
 SEEDS_DEV = (11, 12, 13)
 SEEDS_TEST = (21, 22)
+SEEDS_CAL = (31, 32, 33, 34, 35)   # independent split for the settlement-window certificate (amendment 3)
 HIDDEN_SHARE_LEVELS = (0.0, 0.1, 0.2)
 UNKNOWN_TAG_RATE = 0.25
 TAGGING_MODES = ("none", "random", "cover")

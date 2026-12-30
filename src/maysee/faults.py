@@ -59,6 +59,15 @@ class FaultSchedule:
     def avail_set(self, t: int) -> frozenset:
         return frozenset(e.id for e in self.topo.endpoints.values() if self.available(e.id, t))
 
+    # ------------------------------------------------------------------ resolution channels
+    def late_reply(self, attempt, t: int) -> bool:
+        """Did a late reply for this attempt arrive by step t? (simulator: the pre-drawn flag)"""
+        return bool(attempt.late)
+
+    def lookup(self, attempt, t: int) -> str:
+        """Status lookup by key at step t: RECEIVED once the request is discoverable, else NOT_RECEIVED."""
+        return "RECEIVED" if (attempt.received and t >= attempt.t_send + attempt.G) else "NOT_RECEIVED"
+
     # ------------------------------------------------------------------ attempt outcomes
     def variants(self) -> tuple:
         """The stress population runs every case under each forced variant; nominal runs it once."""
