@@ -1,0 +1,18 @@
+Part,Population,Effect on COMP_ext [95% CI]
+P,nominal,"+0.007 [+0.005, +0.008]"
+L,nominal,"+0.114 [+0.099, +0.130]"
+R,nominal,"+0.009 [+0.008, +0.010]"
+PxL,nominal,"-0.004 [-0.005, -0.002]"
+PxR,nominal,"+0.000 [-0.000, +0.000]"
+LxR,nominal,"-0.001 [-0.002, -0.001]"
+P,stress,"+0.014 [+0.011, +0.016]"
+L,stress,"+0.125 [+0.110, +0.141]"
+R,stress,"+0.013 [+0.012, +0.014]"
+PxL,stress,"-0.008 [-0.010, -0.006]"
+PxR,stress,"-0.000 [-0.000, +0.000]"
+LxR,stress,"-0.001 [-0.002, -0.001]"
+objective: MaySee,one owner down,0.637
+"objective: MaySee, most plans first",one owner down,0.617
+"objective: MaySee, cheapest first",one owner down,0.607
+objective: Attempt accounting (F000),one owner down,0.394
+objective: Static separation,one owner down,0.251

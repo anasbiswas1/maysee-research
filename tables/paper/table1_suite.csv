@@ -1,0 +1,4 @@
+Family,Desk,Roles and fields,Forbidden at one owner,Deadline (steps)
+W1,recruitment desk,"identity check (ID); cv review (CV); report (ID, SCORE)","{CV, ID}",12
+W2,claims desk,"identity verification (ID); note summary (MED); payout letter (ID, DECISION)","{ID, MED}",12
+W3,stress,"intake (ID); doc analysis (DOC); annotation (NOTE, DOC_SUMMARY); outcome letter (ID, OUT)","{DOC, ID}; {NOTE, OUT}",16
