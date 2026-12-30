@@ -10,3 +10,4 @@ Short factual record of design decisions, one line each, newest last.
 - 30 Dec 2026, nb02: development sweep, 45,360 batch rows; gate G1 passed (MS - F000 +0.116, lower limit +0.055).
 - 30 Dec 2026, nb03: factorial, planner objectives and outage robustness, hidden boundaries, settlement window w* = 2.25.
 - 30 Dec 2026, nb04: attacker abstention fixed, thresholds tuned on a held-aside batch, linkage on four regimes.
+- 30 Dec 2026, nb05: live transport lane; resolution channels on the schedule object.

@@ -70,3 +70,9 @@ that triggered it, what was decided and why.
 - The abstention costs of the partial assignment made a pair link only when its score exceeded twice the threshold, so the no-identifier attacker abstained on every pair; corrected so a pair links when its score exceeds the threshold. Stress variants are kept in separate logs. The no-identifier B1 value in reports/01_oracle.json (0.0) came from the fault; the other G0 checks are unaffected.
 - Thresholds tuned per family on the held-aside batch (seed 13, topology 9, B1, nominal): {'W1': 1.0, 'W2': 1.0, 'W3': 2.4}.
 - Development reading: B1 nominal LINK_all without an identifier 0.773, LINK_cond 0.583 against a null of 0.018; every arm with zero violations has LINK_all = 0.
+
+## Amendment 5 (notebook 05, 30 December 2026): resolution channels and the live lane
+
+- Late replies and status lookups are read through the schedule object (`late_reply`, `lookup`) so that a live HTTP schedule can replace the simulator; 6,000 simulator runs gave identical decisions before and after.
+- Live lane as built: local aiohttp providers and a fault-injecting proxy; a scheduled connect timeout is produced by the refused-connection mechanism (observed as connection refused, the same class); a pre-write exception is emulated by not sending.
+- Reading: 28,440 HTTP attempts; class agreement 1.0000; receipt agreement 1.0000; MaySee co-visibility in the providers' logs: 0.

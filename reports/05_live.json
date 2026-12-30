@@ -1,0 +1,220 @@
+{
+ "C8": true,
+ "MS_zero_covisibility_in_logs": true,
+ "batches": 50,
+ "class_agreement": 1.0,
+ "class_crosstab": {
+  "FAILPRE": {
+   "FAILPRE": 2944,
+   "OK": 0,
+   "UNKNOWN": 0
+  },
+  "OK": {
+   "FAILPRE": 0,
+   "OK": 20774,
+   "UNKNOWN": 0
+  },
+  "UNKNOWN": {
+   "FAILPRE": 0,
+   "OK": 0,
+   "UNKNOWN": 4722
+  }
+ },
+ "http_attempts": 28440,
+ "log_audit_matches_engine": true,
+ "note": "connect_timeout is produced by the refused-connection mechanism and observed as connection_refused (same class); pre_write_exception is emulated by not sending",
+ "receipt_agreement": 1.0,
+ "signal_crosstab": {
+  "connection_refused": {
+   "connect_timeout": 425,
+   "connection_refused": 1208,
+   "dns_failure": 0,
+   "gateway_502": 0,
+   "gateway_503": 0,
+   "gateway_504": 0,
+   "no_reply": 0,
+   "pre_write_exception": 0,
+   "read_timeout": 0,
+   "reply": 0,
+   "reset_after_write": 0,
+   "tls_handshake_failure": 0
+  },
+  "dns_failure": {
+   "connect_timeout": 0,
+   "connection_refused": 0,
+   "dns_failure": 435,
+   "gateway_502": 0,
+   "gateway_503": 0,
+   "gateway_504": 0,
+   "no_reply": 0,
+   "pre_write_exception": 0,
+   "read_timeout": 0,
+   "reply": 0,
+   "reset_after_write": 0,
+   "tls_handshake_failure": 0
+  },
+  "gateway_502": {
+   "connect_timeout": 0,
+   "connection_refused": 0,
+   "dns_failure": 0,
+   "gateway_502": 777,
+   "gateway_503": 0,
+   "gateway_504": 0,
+   "no_reply": 0,
+   "pre_write_exception": 0,
+   "read_timeout": 0,
+   "reply": 0,
+   "reset_after_write": 0,
+   "tls_handshake_failure": 0
+  },
+  "gateway_503": {
+   "connect_timeout": 0,
+   "connection_refused": 0,
+   "dns_failure": 0,
+   "gateway_502": 0,
+   "gateway_503": 716,
+   "gateway_504": 0,
+   "no_reply": 0,
+   "pre_write_exception": 0,
+   "read_timeout": 0,
+   "reply": 0,
+   "reset_after_write": 0,
+   "tls_handshake_failure": 0
+  },
+  "gateway_504": {
+   "connect_timeout": 0,
+   "connection_refused": 0,
+   "dns_failure": 0,
+   "gateway_502": 0,
+   "gateway_503": 0,
+   "gateway_504": 672,
+   "no_reply": 0,
+   "pre_write_exception": 0,
+   "read_timeout": 0,
+   "reply": 0,
+   "reset_after_write": 0,
+   "tls_handshake_failure": 0
+  },
+  "pre_write_exception": {
+   "connect_timeout": 0,
+   "connection_refused": 0,
+   "dns_failure": 0,
+   "gateway_502": 0,
+   "gateway_503": 0,
+   "gateway_504": 0,
+   "no_reply": 0,
+   "pre_write_exception": 428,
+   "read_timeout": 0,
+   "reply": 0,
+   "reset_after_write": 0,
+   "tls_handshake_failure": 0
+  },
+  "read_timeout": {
+   "connect_timeout": 0,
+   "connection_refused": 0,
+   "dns_failure": 0,
+   "gateway_502": 0,
+   "gateway_503": 0,
+   "gateway_504": 0,
+   "no_reply": 602,
+   "pre_write_exception": 0,
+   "read_timeout": 1307,
+   "reply": 0,
+   "reset_after_write": 0,
+   "tls_handshake_failure": 0
+  },
+  "reply": {
+   "connect_timeout": 0,
+   "connection_refused": 0,
+   "dns_failure": 0,
+   "gateway_502": 0,
+   "gateway_503": 0,
+   "gateway_504": 0,
+   "no_reply": 0,
+   "pre_write_exception": 0,
+   "read_timeout": 0,
+   "reply": 20774,
+   "reset_after_write": 0,
+   "tls_handshake_failure": 0
+  },
+  "reset_after_write": {
+   "connect_timeout": 0,
+   "connection_refused": 0,
+   "dns_failure": 0,
+   "gateway_502": 0,
+   "gateway_503": 0,
+   "gateway_504": 0,
+   "no_reply": 0,
+   "pre_write_exception": 0,
+   "read_timeout": 0,
+   "reply": 0,
+   "reset_after_write": 648,
+   "tls_handshake_failure": 0
+  },
+  "tls_handshake_failure": {
+   "connect_timeout": 0,
+   "connection_refused": 0,
+   "dns_failure": 0,
+   "gateway_502": 0,
+   "gateway_503": 0,
+   "gateway_504": 0,
+   "no_reply": 0,
+   "pre_write_exception": 0,
+   "read_timeout": 0,
+   "reply": 0,
+   "reset_after_write": 0,
+   "tls_handshake_failure": 448
+  }
+ },
+ "smoke": false,
+ "summary": [
+  {
+   "arm": "B0",
+   "comp_live": 0.8175000000000001,
+   "comp_sim": 0.8175000000000001,
+   "identical": 2000,
+   "population": "nominal",
+   "runs": 2000,
+   "vio_agree": 2000,
+   "vio_engine": 6,
+   "vio_logs": 6,
+   "vio_sim": 6
+  },
+  {
+   "arm": "B0",
+   "comp_live": 0.7695000000000001,
+   "comp_sim": 0.7695000000000001,
+   "identical": 2000,
+   "population": "stress",
+   "runs": 2000,
+   "vio_agree": 2000,
+   "vio_engine": 59,
+   "vio_logs": 59,
+   "vio_sim": 59
+  },
+  {
+   "arm": "MS",
+   "comp_live": 0.8785000000000001,
+   "comp_sim": 0.8785000000000001,
+   "identical": 2000,
+   "population": "nominal",
+   "runs": 2000,
+   "vio_agree": 2000,
+   "vio_engine": 0,
+   "vio_logs": 0,
+   "vio_sim": 0
+  },
+  {
+   "arm": "MS",
+   "comp_live": 0.8425,
+   "comp_sim": 0.8425,
+   "identical": 2000,
+   "population": "stress",
+   "runs": 2000,
+   "vio_agree": 2000,
+   "vio_engine": 0,
+   "vio_logs": 0,
+   "vio_sim": 0
+  }
+ ]
+}

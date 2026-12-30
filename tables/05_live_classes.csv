@@ -1,0 +1,13 @@
+intended,connection_refused,dns_failure,gateway_502,gateway_503,gateway_504,pre_write_exception,read_timeout,reply,reset_after_write,tls_handshake_failure
+connect_timeout,425,0,0,0,0,0,0,0,0,0
+connection_refused,1208,0,0,0,0,0,0,0,0,0
+dns_failure,0,435,0,0,0,0,0,0,0,0
+gateway_502,0,0,777,0,0,0,0,0,0,0
+gateway_503,0,0,0,716,0,0,0,0,0,0
+gateway_504,0,0,0,0,672,0,0,0,0,0
+no_reply,0,0,0,0,0,0,602,0,0,0
+pre_write_exception,0,0,0,0,0,428,0,0,0,0
+read_timeout,0,0,0,0,0,0,1307,0,0,0
+reply,0,0,0,0,0,0,0,20774,0,0
+reset_after_write,0,0,0,0,0,0,0,0,648,0
+tls_handshake_failure,0,0,0,0,0,0,0,0,0,448
