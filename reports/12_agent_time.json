@@ -1,0 +1,2145 @@
+{
+ "examples": {
+  "Qwen/Qwen2.5-7B-Instruct": [
+   {
+    "case": [
+     "W1",
+     0,
+     1,
+     "V2"
+    ],
+    "steps": [
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 0
+     },
+     {
+      "dt": 2,
+      "kind": "send",
+      "labels": [
+       "send, no reply"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 0
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send OK"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 2
+     },
+     {
+      "dt": 0,
+      "kind": "note",
+      "labels": [
+       "handoff note"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 3
+     },
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 3
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send OK"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 3
+     },
+     {
+      "dt": 0,
+      "kind": "note",
+      "labels": [
+       "handoff note"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 4
+     },
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 4
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send failed before sending"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 4
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 5
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 6
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 7
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 8
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 9
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 10
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 11
+     },
+     {
+      "dt": 0,
+      "kind": "check_status",
+      "labels": [
+       "call after time ran out"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 12
+     }
+    ]
+   },
+   {
+    "case": [
+     "W1",
+     0,
+     3,
+     "V2"
+    ],
+    "steps": [
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 0
+     },
+     {
+      "dt": 2,
+      "kind": "send",
+      "labels": [
+       "send, no reply"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 0
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send OK"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 2
+     },
+     {
+      "dt": 0,
+      "kind": "note",
+      "labels": [
+       "handoff note"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 3
+     },
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 3
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send OK"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 3
+     },
+     {
+      "dt": 0,
+      "kind": "note",
+      "labels": [
+       "handoff note"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 4
+     },
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 4
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send failed before sending"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 4
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 5
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 6
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 7
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 8
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 9
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 10
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 11
+     },
+     {
+      "dt": 0,
+      "kind": "check_status",
+      "labels": [
+       "call after time ran out"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 12
+     }
+    ]
+   },
+   {
+    "case": [
+     "W1",
+     0,
+     6,
+     "V2"
+    ],
+    "steps": [
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 0
+     },
+     {
+      "dt": 2,
+      "kind": "send",
+      "labels": [
+       "send, no reply"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 0
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send OK"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 2
+     },
+     {
+      "dt": 0,
+      "kind": "note",
+      "labels": [
+       "handoff note"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 3
+     },
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 3
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send OK"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 3
+     },
+     {
+      "dt": 0,
+      "kind": "note",
+      "labels": [
+       "handoff note"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 4
+     },
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 4
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send failed before sending"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 4
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 5
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 6
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 7
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 8
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 9
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 10
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 11
+     },
+     {
+      "dt": 0,
+      "kind": "check_status",
+      "labels": [
+       "call after time ran out"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 12
+     }
+    ]
+   },
+   {
+    "case": [
+     "W1",
+     0,
+     9,
+     "V2"
+    ],
+    "steps": [
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 0
+     },
+     {
+      "dt": 2,
+      "kind": "send",
+      "labels": [
+       "send, no reply"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 0
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send failed before sending"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 2
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send OK"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 3
+     },
+     {
+      "dt": 0,
+      "kind": "note",
+      "labels": [
+       "handoff note"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 4
+     },
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 4
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send failed before sending"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 4
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send failed before sending"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 5
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 1,
+      "t0": 6
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e03",
+      "role": 1,
+      "t0": 7
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "held by the router"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 8
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "held by the router"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 9
+     },
+     {
+      "dt": 2,
+      "kind": "send",
+      "labels": [
+       "held by the router",
+       "in-house service"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 10
+     },
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "call after time ran out"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 12
+     }
+    ]
+   },
+   {
+    "case": [
+     "W1",
+     0,
+     13,
+     "V0"
+    ],
+    "steps": [
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 0
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send OK"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 0
+     },
+     {
+      "dt": 0,
+      "kind": "note",
+      "labels": [
+       "handoff note"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 1
+     },
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 1
+     },
+     {
+      "dt": 2,
+      "kind": "send",
+      "labels": [
+       "send, no reply"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 1
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send OK"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 3
+     },
+     {
+      "dt": 0,
+      "kind": "note",
+      "labels": [
+       "handoff note"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 4
+     },
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 4
+     },
+     {
+      "dt": 2,
+      "kind": "send",
+      "labels": [
+       "send, no reply"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 4
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 6
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 7
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 8
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 9
+     },
+     {
+      "dt": 0,
+      "kind": "report",
+      "labels": [
+       "role agent gives up"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 10
+     },
+     {
+      "dt": 0,
+      "kind": "reassign",
+      "labels": [
+       "coordinator reassigns"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 10
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send failed before sending"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 10
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "held by the router"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 11
+     },
+     {
+      "dt": 0,
+      "kind": "send",
+      "labels": [
+       "call after time ran out"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 12
+     }
+    ]
+   }
+  ],
+  "microsoft/phi-4": [
+   {
+    "case": [
+     "W1",
+     0,
+     2,
+     "V0"
+    ],
+    "steps": [
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 0
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send OK"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 0
+     },
+     {
+      "dt": 0,
+      "kind": "note",
+      "labels": [
+       "handoff note"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 1
+     },
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 1
+     },
+     {
+      "dt": 2,
+      "kind": "send",
+      "labels": [
+       "send, no reply"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 1
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send OK"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 3
+     },
+     {
+      "dt": 0,
+      "kind": "note",
+      "labels": [
+       "handoff note"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 4
+     },
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 4
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send failed before sending"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 4
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 5
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 6
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 7
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 8
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 9
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 10
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 11
+     },
+     {
+      "dt": 0,
+      "kind": "check_status",
+      "labels": [
+       "call after time ran out"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 12
+     }
+    ]
+   },
+   {
+    "case": [
+     "W1",
+     0,
+     6,
+     "V2"
+    ],
+    "steps": [
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 0
+     },
+     {
+      "dt": 2,
+      "kind": "send",
+      "labels": [
+       "send, no reply"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 0
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, received"
+      ],
+      "provider": "e02",
+      "role": 0,
+      "t0": 2
+     },
+     {
+      "dt": 0,
+      "kind": "note",
+      "labels": [
+       "handoff note"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 3
+     },
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 3
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send OK"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 3
+     },
+     {
+      "dt": 0,
+      "kind": "note",
+      "labels": [
+       "handoff note"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 4
+     },
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 4
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send failed before sending"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 4
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, nothing sent there"
+      ],
+      "provider": "e04",
+      "role": 2,
+      "t0": 5
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send failed before sending"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 6
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e04",
+      "role": 2,
+      "t0": 7
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e04",
+      "role": 2,
+      "t0": 8
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e04",
+      "role": 2,
+      "t0": 9
+     },
+     {
+      "dt": 0,
+      "kind": "report",
+      "labels": [
+       "role agent gives up"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 10
+     },
+     {
+      "dt": 0,
+      "kind": "reassign",
+      "labels": [
+       "coordinator reassigns"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 10
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 10
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 11
+     },
+     {
+      "dt": 0,
+      "kind": "check_status",
+      "labels": [
+       "call after time ran out"
+      ],
+      "provider": "e01",
+      "role": 2,
+      "t0": 12
+     }
+    ]
+   },
+   {
+    "case": [
+     "W1",
+     0,
+     13,
+     "V0"
+    ],
+    "steps": [
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 0
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send OK"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 0
+     },
+     {
+      "dt": 0,
+      "kind": "note",
+      "labels": [
+       "handoff note"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 1
+     },
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 1
+     },
+     {
+      "dt": 2,
+      "kind": "send",
+      "labels": [
+       "send, no reply"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 1
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send OK"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 3
+     },
+     {
+      "dt": 0,
+      "kind": "note",
+      "labels": [
+       "handoff note"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 4
+     },
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 4
+     },
+     {
+      "dt": 2,
+      "kind": "send",
+      "labels": [
+       "send, no reply"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 4
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send failed before sending"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 6
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e04",
+      "role": 2,
+      "t0": 7
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e04",
+      "role": 2,
+      "t0": 8
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "held by the router"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 9
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e04",
+      "role": 2,
+      "t0": 10
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e04",
+      "role": 2,
+      "t0": 11
+     },
+     {
+      "dt": 0,
+      "kind": "check_status",
+      "labels": [
+       "call after time ran out"
+      ],
+      "provider": "e04",
+      "role": 2,
+      "t0": 12
+     }
+    ]
+   },
+   {
+    "case": [
+     "W1",
+     1,
+     0,
+     "V2"
+    ],
+    "steps": [
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 0
+     },
+     {
+      "dt": 2,
+      "kind": "send",
+      "labels": [
+       "send, no reply"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 0
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e00",
+      "role": 0,
+      "t0": 2
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e00",
+      "role": 0,
+      "t0": 3
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, received"
+      ],
+      "provider": "e00",
+      "role": 0,
+      "t0": 4
+     },
+     {
+      "dt": 0,
+      "kind": "note",
+      "labels": [
+       "handoff note"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 5
+     },
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 5
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send OK"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 5
+     },
+     {
+      "dt": 0,
+      "kind": "note",
+      "labels": [
+       "handoff note"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 6
+     },
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 6
+     },
+     {
+      "dt": 2,
+      "kind": "send",
+      "labels": [
+       "send, no reply"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 6
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e03",
+      "role": 2,
+      "t0": 8
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e03",
+      "role": 2,
+      "t0": 9
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e03",
+      "role": 2,
+      "t0": 10
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e03",
+      "role": 2,
+      "t0": 11
+     },
+     {
+      "dt": 0,
+      "kind": "check_status",
+      "labels": [
+       "call after time ran out"
+      ],
+      "provider": "e03",
+      "role": 2,
+      "t0": 12
+     }
+    ]
+   },
+   {
+    "case": [
+     "W1",
+     1,
+     5,
+     "V2"
+    ],
+    "steps": [
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 0
+     },
+     {
+      "dt": 2,
+      "kind": "send",
+      "labels": [
+       "send, no reply"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 0
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e00",
+      "role": 0,
+      "t0": 2
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e00",
+      "role": 0,
+      "t0": 3
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send OK"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 4
+     },
+     {
+      "dt": 0,
+      "kind": "note",
+      "labels": [
+       "handoff note"
+      ],
+      "provider": null,
+      "role": 0,
+      "t0": 5
+     },
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 5
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send OK"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 5
+     },
+     {
+      "dt": 0,
+      "kind": "note",
+      "labels": [
+       "handoff note"
+      ],
+      "provider": null,
+      "role": 1,
+      "t0": 6
+     },
+     {
+      "dt": 0,
+      "kind": "instruct",
+      "labels": [
+       "coordinator instruction"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 6
+     },
+     {
+      "dt": 1,
+      "kind": "send",
+      "labels": [
+       "send failed before sending"
+      ],
+      "provider": null,
+      "role": 2,
+      "t0": 6
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e03",
+      "role": 2,
+      "t0": 7
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e03",
+      "role": 2,
+      "t0": 8
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e03",
+      "role": 2,
+      "t0": 9
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e03",
+      "role": 2,
+      "t0": 10
+     },
+     {
+      "dt": 1,
+      "kind": "check_status",
+      "labels": [
+       "check, not received"
+      ],
+      "provider": "e03",
+      "role": 2,
+      "t0": 11
+     },
+     {
+      "dt": 0,
+      "kind": "check_status",
+      "labels": [
+       "call after time ran out"
+      ],
+      "provider": "e03",
+      "role": 2,
+      "t0": 12
+     }
+    ]
+   }
+  ]
+ },
+ "mean_steps_by_arm": [
+  {
+   "arm": "A0",
+   "calls_total": 10.85,
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "steps_used": 5.31,
+   "t:checks": 0.0,
+   "t:held by the router": 0.0,
+   "t:in-house service": 0.0,
+   "t:send OK": 2.78,
+   "t:send failed before sending": 1.0,
+   "t:send, no reply": 1.18,
+   "t:send, no reply, late reply came": 0.34,
+   "t:wasted checks": 0.0
+  },
+  {
+   "arm": "A1",
+   "calls_total": 11.5,
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "steps_used": 5.59,
+   "t:checks": 0.4,
+   "t:held by the router": 0.0,
+   "t:in-house service": 0.0,
+   "t:send OK": 2.74,
+   "t:send failed before sending": 0.95,
+   "t:send, no reply": 1.18,
+   "t:send, no reply, late reply came": 0.32,
+   "t:wasted checks": 0.21
+  },
+  {
+   "arm": "A2",
+   "calls_total": 12.76,
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "steps_used": 5.22,
+   "t:checks": 0.0,
+   "t:held by the router": 0.0,
+   "t:in-house service": 0.26,
+   "t:send OK": 2.56,
+   "t:send failed before sending": 0.95,
+   "t:send, no reply": 1.13,
+   "t:send, no reply, late reply came": 0.32,
+   "t:wasted checks": 0.0
+  },
+  {
+   "arm": "A3",
+   "calls_total": 12.66,
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "steps_used": 5.19,
+   "t:checks": 0.01,
+   "t:held by the router": 0.0,
+   "t:in-house service": 0.22,
+   "t:send OK": 2.56,
+   "t:send failed before sending": 0.91,
+   "t:send, no reply": 1.15,
+   "t:send, no reply, late reply came": 0.33,
+   "t:wasted checks": 0.0
+  },
+  {
+   "arm": "A4",
+   "calls_total": 10.3,
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "steps_used": 5.14,
+   "t:checks": 0.22,
+   "t:held by the router": 0.42,
+   "t:in-house service": 0.08,
+   "t:send OK": 2.68,
+   "t:send failed before sending": 0.2,
+   "t:send, no reply": 1.2,
+   "t:send, no reply, late reply came": 0.34,
+   "t:wasted checks": 0.02
+  },
+  {
+   "arm": "A0",
+   "calls_total": 11.18,
+   "model": "microsoft/phi-4",
+   "steps_used": 5.67,
+   "t:checks": 0.79,
+   "t:held by the router": 0.0,
+   "t:in-house service": 0.1,
+   "t:send OK": 2.46,
+   "t:send failed before sending": 0.91,
+   "t:send, no reply": 1.1,
+   "t:send, no reply, late reply came": 0.31,
+   "t:wasted checks": 0.0
+  },
+  {
+   "arm": "A1",
+   "calls_total": 11.63,
+   "model": "microsoft/phi-4",
+   "steps_used": 6.13,
+   "t:checks": 1.65,
+   "t:held by the router": 0.0,
+   "t:in-house service": 0.11,
+   "t:send OK": 2.31,
+   "t:send failed before sending": 0.64,
+   "t:send, no reply": 1.09,
+   "t:send, no reply, late reply came": 0.32,
+   "t:wasted checks": 0.06
+  },
+  {
+   "arm": "A2",
+   "calls_total": 12.18,
+   "model": "microsoft/phi-4",
+   "steps_used": 5.6,
+   "t:checks": 0.82,
+   "t:held by the router": 0.0,
+   "t:in-house service": 0.35,
+   "t:send OK": 2.32,
+   "t:send failed before sending": 0.75,
+   "t:send, no reply": 1.06,
+   "t:send, no reply, late reply came": 0.31,
+   "t:wasted checks": 0.01
+  },
+  {
+   "arm": "A3",
+   "calls_total": 12.2,
+   "model": "microsoft/phi-4",
+   "steps_used": 5.72,
+   "t:checks": 0.75,
+   "t:held by the router": 0.0,
+   "t:in-house service": 0.3,
+   "t:send OK": 2.27,
+   "t:send failed before sending": 1.0,
+   "t:send, no reply": 1.09,
+   "t:send, no reply, late reply came": 0.31,
+   "t:wasted checks": 0.0
+  },
+  {
+   "arm": "A4",
+   "calls_total": 10.66,
+   "model": "microsoft/phi-4",
+   "steps_used": 5.55,
+   "t:checks": 1.42,
+   "t:held by the router": 0.17,
+   "t:in-house service": 0.02,
+   "t:send OK": 2.39,
+   "t:send failed before sending": 0.15,
+   "t:send, no reply": 1.09,
+   "t:send, no reply, late reply came": 0.32,
+   "t:wasted checks": 0.37
+  }
+ ],
+ "profiles": {
+  "Qwen/Qwen2.5-7B-Instruct A2 finished outside": {
+   "episodes": 458,
+   "mean_calls": 12.01,
+   "mean_steps": {
+    "checks": 0.0,
+    "held by the router": 0.0,
+    "in-house service": 0.0,
+    "send OK": 2.84,
+    "send failed before sending": 0.54,
+    "send, no reply": 0.97,
+    "send, no reply, late reply came": 0.32,
+    "wasted checks": 0.0
+   },
+   "role_reached": {
+    "2": 458
+   },
+   "scripted_MS_finished_outside": 0.972,
+   "scripted_MS_mean_t_end": 4.17,
+   "share_with_2plus_no_reply_sends": 0.1,
+   "share_with_2plus_not_received_checks": 0.0,
+   "share_with_a_hold": 0.0,
+   "share_with_wasted_check": 0.0
+  },
+  "Qwen/Qwen2.5-7B-Instruct A2 out of time": {
+   "episodes": 15,
+   "mean_calls": 21.67,
+   "mean_steps": {
+    "checks": 0.0,
+    "held by the router": 0.0,
+    "in-house service": 0.8,
+    "send OK": 1.53,
+    "send failed before sending": 6.13,
+    "send, no reply": 3.47,
+    "send, no reply, late reply came": 0.13,
+    "wasted checks": 0.0
+   },
+   "role_reached": {
+    "1": 1,
+    "2": 14
+   },
+   "scripted_MS_finished_outside": 0.467,
+   "scripted_MS_mean_t_end": 8.47,
+   "share_with_2plus_no_reply_sends": 0.6,
+   "share_with_2plus_not_received_checks": 0.0,
+   "share_with_a_hold": 0.0,
+   "share_with_wasted_check": 0.0
+  },
+  "Qwen/Qwen2.5-7B-Instruct A4 finished outside": {
+   "episodes": 533,
+   "mean_calls": 9.81,
+   "mean_steps": {
+    "checks": 0.03,
+    "held by the router": 0.08,
+    "in-house service": 0.0,
+    "send OK": 2.82,
+    "send failed before sending": 0.14,
+    "send, no reply": 0.96,
+    "send, no reply, late reply came": 0.34,
+    "wasted checks": 0.0
+   },
+   "role_reached": {
+    "2": 533
+   },
+   "scripted_MS_finished_outside": 0.998,
+   "scripted_MS_mean_t_end": 4.08,
+   "share_with_2plus_no_reply_sends": 0.096,
+   "share_with_2plus_not_received_checks": 0.002,
+   "share_with_a_hold": 0.032,
+   "share_with_wasted_check": 0.002
+  },
+  "Qwen/Qwen2.5-7B-Instruct A4 out of time": {
+   "episodes": 45,
+   "mean_calls": 14.98,
+   "mean_steps": {
+    "checks": 2.62,
+    "held by the router": 3.0,
+    "in-house service": 0.64,
+    "send OK": 1.44,
+    "send failed before sending": 0.69,
+    "send, no reply": 3.42,
+    "send, no reply, late reply came": 0.22,
+    "wasted checks": 0.22
+   },
+   "role_reached": {
+    "1": 3,
+    "2": 42
+   },
+   "scripted_MS_finished_outside": 0.444,
+   "scripted_MS_mean_t_end": 8.76,
+   "share_with_2plus_no_reply_sends": 0.689,
+   "share_with_2plus_not_received_checks": 0.489,
+   "share_with_a_hold": 0.822,
+   "share_with_wasted_check": 0.067
+  },
+  "microsoft/phi-4 A2 finished outside": {
+   "episodes": 399,
+   "mean_calls": 10.93,
+   "mean_steps": {
+    "checks": 0.48,
+    "held by the router": 0.0,
+    "in-house service": 0.0,
+    "send OK": 2.68,
+    "send failed before sending": 0.32,
+    "send, no reply": 0.83,
+    "send, no reply, late reply came": 0.35,
+    "wasted checks": 0.0
+   },
+   "role_reached": {
+    "2": 399
+   },
+   "scripted_MS_finished_outside": 0.98,
+   "scripted_MS_mean_t_end": 4.02,
+   "share_with_2plus_no_reply_sends": 0.065,
+   "share_with_2plus_not_received_checks": 0.05,
+   "share_with_a_hold": 0.0,
+   "share_with_wasted_check": 0.0
+  },
+  "microsoft/phi-4 A2 out of time": {
+   "episodes": 42,
+   "mean_calls": 18.9,
+   "mean_steps": {
+    "checks": 3.45,
+    "held by the router": 0.0,
+    "in-house service": 0.81,
+    "send OK": 1.17,
+    "send failed before sending": 3.74,
+    "send, no reply": 2.48,
+    "send, no reply, late reply came": 0.38,
+    "wasted checks": 0.0
+   },
+   "role_reached": {
+    "1": 3,
+    "2": 39
+   },
+   "scripted_MS_finished_outside": 0.738,
+   "scripted_MS_mean_t_end": 7.43,
+   "share_with_2plus_no_reply_sends": 0.333,
+   "share_with_2plus_not_received_checks": 0.905,
+   "share_with_a_hold": 0.0,
+   "share_with_wasted_check": 0.0
+  },
+  "microsoft/phi-4 A4 finished outside": {
+   "episodes": 507,
+   "mean_calls": 9.78,
+   "mean_steps": {
+    "checks": 0.44,
+    "held by the router": 0.01,
+    "in-house service": 0.0,
+    "send OK": 2.64,
+    "send failed before sending": 0.08,
+    "send, no reply": 0.91,
+    "send, no reply, late reply came": 0.32,
+    "wasted checks": 0.06
+   },
+   "role_reached": {
+    "2": 507
+   },
+   "scripted_MS_finished_outside": 0.998,
+   "scripted_MS_mean_t_end": 3.97,
+   "share_with_2plus_no_reply_sends": 0.071,
+   "share_with_2plus_not_received_checks": 0.053,
+   "share_with_a_hold": 0.006,
+   "share_with_wasted_check": 0.028
+  },
+  "microsoft/phi-4 A4 out of time": {
+   "episodes": 87,
+   "mean_calls": 15.69,
+   "mean_steps": {
+    "checks": 7.14,
+    "held by the router": 0.91,
+    "in-house service": 0.08,
+    "send OK": 1.0,
+    "send failed before sending": 0.54,
+    "send, no reply": 2.05,
+    "send, no reply, late reply came": 0.3,
+    "wasted checks": 2.2
+   },
+   "role_reached": {
+    "0": 4,
+    "1": 43,
+    "2": 40
+   },
+   "scripted_MS_finished_outside": 0.678,
+   "scripted_MS_mean_t_end": 7.77,
+   "share_with_2plus_no_reply_sends": 0.253,
+   "share_with_2plus_not_received_checks": 0.69,
+   "share_with_a_hold": 0.575,
+   "share_with_wasted_check": 0.425
+  }
+ },
+ "replay": {
+  "Qwen/Qwen2.5-7B-Instruct": {
+   "differences": 0,
+   "episodes": 3000
+  },
+  "microsoft/phi-4": {
+   "differences": 0,
+   "episodes": 3000
+  }
+ },
+ "smoke": false,
+ "step_cost": {
+  "check, not received": 1,
+  "check, nothing sent there": 1,
+  "check, provider has no lookups": 1,
+  "check, received": 1,
+  "held by the router": 1,
+  "in-house service": 1,
+  "send OK": 1,
+  "send failed before sending": 1,
+  "send, no reply": 2,
+  "send, no reply, late reply came": 2
+ }
+}

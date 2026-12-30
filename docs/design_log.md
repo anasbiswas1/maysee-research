@@ -15,3 +15,4 @@ Short factual record of design decisions, one line each, newest last.
 - 30 Dec 2026, nb09: agent analysis; A0 violations 116, A2 violations 0, A2 non-inferior to MS at 0.10: False.
 - 30 Dec 2026, nb11: amendment 6 preregistered (agent lane 2: A4 MaySee routing, constrained answers, seed 22, Qwen2.5-7B and Phi-4) before any model call.
 - 30 Dec 2026, nb11: agent lane 2 read; primary model H1 True, H2 non-inferior at 0.10 True (A4 minus MS -0.060), H3 True (A4 minus A2 +0.125).
+- 30 Dec 2026, nb12: lane 2 replayed exactly from the answer cache (6,000 episodes); Phi-4 A4 out of time in 87 episodes, mean steps {'send OK': 1.0, 'send failed before sending': 0.54, 'send, no reply': 2.05, 'send, no reply, late reply came': 0.3, 'checks': 7.14, 'wasted checks': 2.2, 'held by the router': 0.91, 'in-house service': 0.08}.
