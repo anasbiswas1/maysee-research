@@ -12,3 +12,4 @@ Short factual record of design decisions, one line each, newest last.
 - 30 Dec 2026, nb04: attacker abstention fixed, thresholds tuned on a held-aside batch, linkage on four regimes.
 - 30 Dec 2026, nb05: live transport lane; resolution channels on the schedule object.
 - 30 Dec 2026, nb07: test evaluation under preregistration v1; C3 held (MS - F000 +0.128, lower limit +0.070).
+- 30 Dec 2026, nb09: agent analysis; A0 violations 116, A2 violations 0, A2 non-inferior to MS at 0.10: False.

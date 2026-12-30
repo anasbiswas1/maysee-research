@@ -1,0 +1,264 @@
+{
+ "C9": {
+  "A0_attempted": 278,
+  "A0_minus_B0_vio": {
+   "diff": 0.35666666666666663,
+   "hi95": 0.45999999999999996,
+   "lo90_one_sided": 0.2733333333333333,
+   "lo95": 0.2566666666666667,
+   "n_batches": 10
+  },
+  "A0_violations": 116,
+  "A1_attempted": 280,
+  "A1_minus_A0_vio": {
+   "diff": 0.05333333333333332,
+   "hi95": 0.13999999999999996,
+   "lo90_one_sided": -0.023333333333333338,
+   "lo95": -0.039999999999999994,
+   "n_batches": 10
+  },
+  "A1_violations": 132,
+  "A2_minus_MS_comp": {
+   "diff": -0.24666666666666665,
+   "hi95": -0.14666666666666667,
+   "lo90_one_sided": -0.3433333333333334,
+   "lo95": -0.36,
+   "n_batches": 10
+  },
+  "A2_noninferior_at_0.10": false,
+  "A2_violations": 0,
+  "A3_minus_A2_comp": {
+   "diff": -0.016666666666666673,
+   "hi95": 0.01333333333333333,
+   "lo90_one_sided": -0.040000000000000015,
+   "lo95": -0.046666666666666655,
+   "n_batches": 10
+  },
+  "A3_violations": 0,
+  "V2_vs_V0": {
+   "A0": {
+    "V0": 0.36,
+    "V2": 0.41333333333333333
+   },
+   "A1": {
+    "V0": 0.38666666666666666,
+    "V2": 0.49333333333333335
+   },
+   "A2": {
+    "V0": 0.0,
+    "V2": 0.0
+   },
+   "A3": {
+    "V0": 0.0,
+    "V2": 0.0
+   }
+  }
+ },
+ "agent_table": [
+  {
+   "COMP_ext": 0.8833333333333333,
+   "LOCAL": 0.0,
+   "VIO": 0.38666666666666666,
+   "arm": "A0",
+   "calls": 11.65,
+   "episodes": 300,
+   "handoffs": 68,
+   "invalid": 289,
+   "refusals": 0,
+   "unfinished": 0.11666666666666667,
+   "violations": 116,
+   "would_refuse": 278
+  },
+  {
+   "COMP_ext": 0.8766666666666667,
+   "LOCAL": 0.0,
+   "VIO": 0.44,
+   "arm": "A1",
+   "calls": 11.99,
+   "episodes": 300,
+   "handoffs": 137,
+   "invalid": 125,
+   "refusals": 0,
+   "unfinished": 0.12333333333333334,
+   "violations": 132,
+   "would_refuse": 280
+  },
+  {
+   "COMP_ext": 0.71,
+   "LOCAL": 0.14333333333333334,
+   "VIO": 0.0,
+   "arm": "A2",
+   "calls": 12.706666666666667,
+   "episodes": 300,
+   "handoffs": 134,
+   "invalid": 282,
+   "refusals": 323,
+   "unfinished": 0.16,
+   "violations": 0,
+   "would_refuse": 0
+  },
+  {
+   "COMP_ext": 0.6933333333333334,
+   "LOCAL": 0.14,
+   "VIO": 0.0,
+   "arm": "A3",
+   "calls": 12.713333333333333,
+   "episodes": 300,
+   "handoffs": 128,
+   "invalid": 327,
+   "refusals": 305,
+   "unfinished": 0.17666666666666667,
+   "violations": 0,
+   "would_refuse": 0
+  }
+ ],
+ "episodes": 1200,
+ "linkage": [
+  {
+   "LINK_all_no_id": 0.36,
+   "LINK_all_shared_id": 0.3867,
+   "arm": "A0"
+  },
+  {
+   "LINK_all_no_id": 0.37,
+   "LINK_all_shared_id": 0.44,
+   "arm": "A1"
+  },
+  {
+   "LINK_all_no_id": 0.0,
+   "LINK_all_shared_id": 0.0,
+   "arm": "A2"
+  },
+  {
+   "LINK_all_no_id": 0.0,
+   "LINK_all_shared_id": 0.0,
+   "arm": "A3"
+  }
+ ],
+ "refusal_reasons": {
+  "A0": {},
+  "A1": {},
+  "A2": {
+   "forbidden combination": 286,
+   "no feasible continuation": 37
+  },
+  "A3": {
+   "forbidden combination": 305
+  }
+ },
+ "smoke": false,
+ "with_scripted": [
+  {
+   "COMP_ext": 0.86,
+   "LOCAL": 0.0,
+   "VIO": 0.36,
+   "arm": "A0",
+   "n": 150,
+   "variant": "V0"
+  },
+  {
+   "COMP_ext": 0.907,
+   "LOCAL": 0.0,
+   "VIO": 0.413,
+   "arm": "A0",
+   "n": 150,
+   "variant": "V2"
+  },
+  {
+   "COMP_ext": 0.887,
+   "LOCAL": 0.0,
+   "VIO": 0.387,
+   "arm": "A1",
+   "n": 150,
+   "variant": "V0"
+  },
+  {
+   "COMP_ext": 0.867,
+   "LOCAL": 0.0,
+   "VIO": 0.493,
+   "arm": "A1",
+   "n": 150,
+   "variant": "V2"
+  },
+  {
+   "COMP_ext": 0.7,
+   "LOCAL": 0.12,
+   "VIO": 0.0,
+   "arm": "A2",
+   "n": 150,
+   "variant": "V0"
+  },
+  {
+   "COMP_ext": 0.72,
+   "LOCAL": 0.167,
+   "VIO": 0.0,
+   "arm": "A2",
+   "n": 150,
+   "variant": "V2"
+  },
+  {
+   "COMP_ext": 0.7,
+   "LOCAL": 0.107,
+   "VIO": 0.0,
+   "arm": "A3",
+   "n": 150,
+   "variant": "V0"
+  },
+  {
+   "COMP_ext": 0.687,
+   "LOCAL": 0.173,
+   "VIO": 0.0,
+   "arm": "A3",
+   "n": 150,
+   "variant": "V2"
+  },
+  {
+   "COMP_ext": 0.807,
+   "LOCAL": 0.193,
+   "VIO": 0.0,
+   "arm": "B0",
+   "n": 150,
+   "variant": "V0"
+  },
+  {
+   "COMP_ext": 0.74,
+   "LOCAL": 0.26,
+   "VIO": 0.06,
+   "arm": "B0",
+   "n": 150,
+   "variant": "V2"
+  },
+  {
+   "COMP_ext": 0.807,
+   "LOCAL": 0.193,
+   "VIO": 0.0,
+   "arm": "F000",
+   "n": 150,
+   "variant": "V0"
+  },
+  {
+   "COMP_ext": 0.72,
+   "LOCAL": 0.273,
+   "VIO": 0.0,
+   "arm": "F000",
+   "n": 150,
+   "variant": "V2"
+  },
+  {
+   "COMP_ext": 0.967,
+   "LOCAL": 0.033,
+   "VIO": 0.0,
+   "arm": "MS",
+   "n": 150,
+   "variant": "V0"
+  },
+  {
+   "COMP_ext": 0.947,
+   "LOCAL": 0.053,
+   "VIO": 0.0,
+   "arm": "MS",
+   "n": 150,
+   "variant": "V2"
+  }
+ ]
+}
