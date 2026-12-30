@@ -54,18 +54,14 @@ def _score(ident: dict, t_id: int, doc: dict, t_doc: int, family: str) -> float:
     return s
 
 
-def link(logs_at_b: dict, family: str, threshold: float = 1.6, n_perm: int = 200, seed: int = 0) -> dict:
+def link(logs_at_b: dict, family: str, threshold: float = 1.6, n_perm: int = 50, seed: int = 0) -> dict:
     ids, docs = logs_at_b["ids"], logs_at_b["docs"]
     matchable = {ci for ci, _, _ in ids} & {ci for ci, _, _ in docs}
     out = {"n_ids": len(ids), "n_docs": len(docs), "n_matchable": len(matchable)}
     if not ids or not docs:
-        out.update({"correct": 0, "linked_cases": [], "LINK_cond": None, "null_mean": None, "excess": None})
+        out.update({"correct": 0, "wrong": 0, "linked_cases": [], "LINK_cond": None, "null_mean": None, "excess": None})
         return out
-    S = np.zeros((len(ids), len(docs)))
-    for i, (ci, ti, ident) in enumerate(ids):
-        for jj, (cj, tj, doc) in enumerate(docs):
-            S[i, jj] = _score(ident, ti, doc, tj, family)
-
+    S = score_matrix(logs_at_b, family)
     linked = _assign(ids, docs, S, threshold, perm=None)
     rng = np.random.default_rng(seed)
     null = []
@@ -73,6 +69,7 @@ def link(logs_at_b: dict, family: str, threshold: float = 1.6, n_perm: int = 200
         perm = rng.permutation(len(docs))
         null.append(len(_assign(ids, docs, S, threshold, perm)))
     out["correct"] = len(linked)
+    out["wrong"] = _n_links(S, threshold) - len(linked)
     out["linked_cases"] = sorted(linked)
     out["LINK_cond"] = (len(linked) / len(matchable)) if matchable else None
     out["null_mean"] = float(np.mean(null) / len(matchable)) if matchable else None
@@ -81,40 +78,87 @@ def link(logs_at_b: dict, family: str, threshold: float = 1.6, n_perm: int = 200
 
 
 def _assign(ids, docs, S, threshold, perm=None) -> set:
-    """Partial one-to-one assignment with abstention (dummy rows and columns at the threshold);
-    with `perm` the document labels are permuted, which is the local null that keeps missing rows.
-    Returns the set of case indices linked correctly."""
+    """Partial one-to-one assignment with abstention: a pair is linked only when its score exceeds the
+    threshold (cost S - threshold below zero; unmatched rows cost nothing). With `perm` the document
+    labels are permuted, which is the local null that keeps missing rows. Returns the case indices
+    linked correctly."""
     n_i, n_d = S.shape
     big = np.zeros((n_i + n_d, n_i + n_d))
-    big[:n_i, :n_d] = -S
-    big[:n_i, n_d:] = -threshold
-    big[n_i:, :n_d] = -threshold
+    big[:n_i, :n_d] = -(S - threshold)
+    big[:n_i, :n_d][S <= threshold] = 0.0
     rows, cols = linear_sum_assignment(big)
     linked = set()
     for r, c in zip(rows, cols):
-        if r < n_i and c < n_d:
+        if r < n_i and c < n_d and S[r, c] > threshold:
             doc_case = docs[c][0] if perm is None else docs[perm[c]][0]
             if ids[r][0] == doc_case:
                 linked.add(ids[r][0])
     return linked
 
 
-def linkage_for_batch(runs: list[dict], cases: list[dict], family: str, shared_id: bool = False) -> dict:
-    """Per-boundary linkage and the batch-level LINK_all. With a shared identifier the join is exact
-    (sanity check only)."""
-    logs = boundary_logs(runs, cases, family)
-    n_cases = len({r["case_idx"] for r in runs})
-    per_b = {}
-    linked_all: set = set()
-    for b, lg in logs.items():
-        if shared_id:
-            matchable = {ci for ci, _, _ in lg["ids"]} & {ci for ci, _, _ in lg["docs"]}
-            res = {"n_ids": len(lg["ids"]), "n_docs": len(lg["docs"]), "n_matchable": len(matchable),
-                   "correct": len(matchable), "linked_cases": sorted(matchable),
-                   "LINK_cond": 1.0 if matchable else None, "null_mean": None, "excess": None}
-        else:
-            res = link(lg, family)
-        per_b[b] = res
-        linked_all |= set(res["linked_cases"])
-    return {"per_boundary": per_b, "LINK_all": len(linked_all) / n_cases if n_cases else 0.0,
-            "n_cases": n_cases, "shared_id": shared_id}
+def _n_links(S, threshold) -> int:
+    n_i, n_d = S.shape
+    big = np.zeros((n_i + n_d, n_i + n_d))
+    big[:n_i, :n_d] = -(S - threshold)
+    big[:n_i, :n_d][S <= threshold] = 0.0
+    rows, cols = linear_sum_assignment(big)
+    return int(sum(1 for r, c in zip(rows, cols) if r < n_i and c < n_d and S[r, c] > threshold))
+
+
+def score_matrix(logs_at_b: dict, family: str) -> np.ndarray:
+    ids, docs = logs_at_b["ids"], logs_at_b["docs"]
+    S = np.zeros((len(ids), len(docs)))
+    for i, (ci, ti, ident) in enumerate(ids):
+        for jj, (cj, tj, doc) in enumerate(docs):
+            S[i, jj] = _score(ident, ti, doc, tj, family)
+    return S
+
+
+def tune_threshold(logs: dict, family: str, grid=None) -> dict:
+    """Choose the threshold on a separate tuning batch: maximise correct links minus wrong links."""
+    grid = grid or [round(0.4 + 0.1 * i, 2) for i in range(23)]
+    best = None
+    for th in grid:
+        good = bad = 0
+        for lg in logs.values():
+            if not lg["ids"] or not lg["docs"]:
+                continue
+            S = score_matrix(lg, family)
+            g = len(_assign(lg["ids"], lg["docs"], S, th))
+            good += g
+            bad += _n_links(S, th) - g
+        if best is None or (good - bad) > best["net"]:
+            best = {"threshold": th, "net": good - bad, "correct": good, "wrong": bad}
+    return best
+
+
+def linkage_for_batch(runs: list[dict], cases: list[dict], family: str, shared_id: bool = False,
+                      threshold: float = 1.6, n_perm: int = 50) -> dict:
+    """Per-boundary linkage and the batch-level LINK_all. Stress variants are kept in separate logs
+    (each variant is its own deployment); LINK_all is the mean over variants of correctly linked
+    cases divided by all cases. With a shared identifier the join is exact (sanity check only)."""
+    by_var: dict = {}
+    for r in runs:
+        by_var.setdefault(r.get("variant"), []).append(r)
+    per_var = {}
+    link_all = []
+    for v, vr in by_var.items():
+        logs = boundary_logs(vr, cases, family)
+        n_cases = len({r["case_idx"] for r in vr})
+        per_b = {}
+        linked_all: set = set()
+        for b, lg in logs.items():
+            if shared_id:
+                matchable = {ci for ci, _, _ in lg["ids"]} & {ci for ci, _, _ in lg["docs"]}
+                res = {"n_ids": len(lg["ids"]), "n_docs": len(lg["docs"]), "n_matchable": len(matchable),
+                       "correct": len(matchable), "wrong": 0, "linked_cases": sorted(matchable),
+                       "LINK_cond": 1.0 if matchable else None, "null_mean": None, "excess": None}
+            else:
+                res = link(lg, family, threshold=threshold, n_perm=n_perm)
+            per_b[b] = res
+            linked_all |= set(res["linked_cases"])
+        per_var[str(v)] = per_b
+        link_all.append(len(linked_all) / n_cases if n_cases else 0.0)
+    return {"per_variant": per_var, "LINK_all": float(np.mean(link_all)) if link_all else 0.0,
+            "shared_id": shared_id, "threshold": threshold,
+            "per_boundary": per_var[next(iter(per_var))] if per_var else {}}

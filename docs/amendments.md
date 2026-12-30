@@ -64,3 +64,9 @@ that triggered it, what was decided and why.
 - The settlement-window certificate uses an independent calibration split (seeds 31 to 35) and one case per batch as the unit, because cases inside a batch share a topology and an outage process; 900 units in the six lookup regimes and three families; loss = any clearance of an attempt that was in fact received.
 - Selected window w* = 2.25 steps (alpha 0.05, delta 0.1); frozen in docs/settlement_window.json for the test evaluation.
 - Factorial on the development seeds, primary regime: lookahead +0.110 [+0.052, +0.185], pre-send clearing +0.004, late-reply recovery +0.002; pooled nominal: L +0.109, P +0.006, R +0.008.
+
+## Amendment 4 (notebook 04, 30 December 2026): linkage attacker corrected and tuned
+
+- The abstention costs of the partial assignment made a pair link only when its score exceeded twice the threshold, so the no-identifier attacker abstained on every pair; corrected so a pair links when its score exceeds the threshold. Stress variants are kept in separate logs. The no-identifier B1 value in reports/01_oracle.json (0.0) came from the fault; the other G0 checks are unaffected.
+- Thresholds tuned per family on the held-aside batch (seed 13, topology 9, B1, nominal): {'W1': 1.0, 'W2': 1.0, 'W3': 2.4}.
+- Development reading: B1 nominal LINK_all without an identifier 0.773, LINK_cond 0.583 against a null of 0.018; every arm with zero violations has LINK_all = 0.
