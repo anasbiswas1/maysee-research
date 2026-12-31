@@ -1,10 +1,10 @@
 """Manuscript figures and tables for MaySee, drawn from the committed reports only (no experiment is rerun).
-Explanatory figures (1 to 4) use numbered colour panels with an icon per object kind and a key strip; result figures
-(5 to 9) share one plot style with MaySee always in blue. Lettering is Arial or its metric twin Liberation Sans, at least
+Explanatory figures (1 to 5) use numbered colour panels with an icon per object kind and a key strip; result figures
+(6 to 9) share one plot style with MaySee always in blue. Lettering is Arial or its metric twin Liberation Sans, at least
 8 pt at the printed size; every PNG is at least 600 dpi at its printed width; no pink. The explanatory figures are drawn
 on a canvas 5.04 in wide at 750 dpi and placed at the 6.3 in text width (600 dpi there); the result figures are drawn at
 their printed width at 600 dpi. Each function records pairs of overlapping text labels in OVERLAPS.
-Tables 1 to 6 are written as csv and as LaTeX tabular bodies.
+Tables 1 to 5 are written as csv and as LaTeX tabular bodies.
 """
 from __future__ import annotations
 
@@ -457,16 +457,18 @@ def fig1_framework(out_dir, w_star=None):
     _panel(ax, *P1, T0a, T1a, "1", "Workflow and agents", LPURPLE, PURPLE, fs=TFS)
     _person(ax, x0 + 2.6, T1a - 8.4, s=0.62, color=PURPLE, z=6)
     _txt(ax, x0 + 4.8, T1a - 6.0, "coordinator", fs=5.0, color=DPURPLE, weight="bold", ha="left", va="top")
-    _txt(ax, x0 + 4.8, T1a - 7.7, "instructs one role agent\nper role; keeps only the\nhandoff notes", fs=5.0, ha="left",
+    _txt(ax, x0 + 4.8, T1a - 7.7, "instructs a role agent per\nrole; keeps the handoff notes", fs=5.0, ha="left",
          va="top")
     for k, (lab, f) in enumerate((("1  identity check", "ID"), ("2  CV review", "CV"), ("3  report", "ID and SCORE"))):
-        yy = T1a - 15.6 - 4.4 * k
+        yy = T1a - 13.6 - 3.9 * k
         _chip(ax, x0 + 2.4, yy, s=2.0, color=DPURPLE, label="", z=6)
         _txt(ax, x0 + 4.8, yy + 0.8, lab, fs=5.0, weight="bold", ha="left", color=DPURPLE)
         _txt(ax, x0 + 4.8, yy - 0.9, f"sends {f}", fs=5.0, ha="left")
-    _rbox(ax, (x0 + 1.0, T0a + 0.9), P1[1] - P1[0] - 2.0, 6.4, WHITE, ec=RED, lw=0.8, r=0.5, z=3)
-    _txt(ax, x0 + 1.8, T0a + 6.4, "privacy rule", fs=5.0, color=DRED, weight="bold", ha="left", va="top")
-    _txt(ax, x0 + 1.8, T0a + 4.7, "no log owner may hold the\nID and the CV of one case", fs=5.0, ha="left", va="top")
+    _txt(ax, x0 + 1.2, T1a - 23.6, "each agent says when to send;\nMaySee picks the provider", fs=5.0, ha="left",
+         va="top", color=DBLUE, weight="bold")
+    _rbox(ax, (x0 + 1.0, T0a + 0.8), P1[1] - P1[0] - 2.0, 5.6, WHITE, ec=RED, lw=0.8, r=0.5, z=3)
+    _txt(ax, x0 + 1.8, T0a + 5.7, "privacy rule", fs=5.0, color=DRED, weight="bold", ha="left", va="top")
+    _txt(ax, x0 + 1.8, T0a + 4.0, "no log owner may hold the\nID and the CV of one case", fs=5.0, ha="left", va="top")
 
     # ---- 2 attempt ledger
     x0 = P2[0]
@@ -496,14 +498,13 @@ def fig1_framework(out_dir, w_star=None):
         _txt(ax, x0 + 1.2, yy - 0.9, cls, fs=5.0, ha="left", color=MUTED)
         _arr(ax, (x0 + 12.6, yy), (x0 + 14.0, yy), color=DAMBER, lw=0.8, ms=5, z=5)
         _status(ax, x0 + 18.2, yy, st, w=7.0, h=1.7)
-    _txt(ax, x0 + 1.2, T1a - 18.8, "a possible attempt resolves", fs=5.0, weight="bold", ha="left", va="top", color=DAMBER)
-    _txt(ax, x0 + 1.2, T1a - 21.4, "lookup: not received", fs=5.0, ha="left")
-    _status(ax, x0 + 18.2, T1a - 21.4, "cleared", w=7.0, h=1.7)
-    _txt(ax, x0 + 1.2, T1a - 24.4, "late reply, or\nlookup: received", fs=5.0, ha="left")
-    _status(ax, x0 + 18.2, T1a - 24.4, "confirmed", w=7.0, h=1.7)
+    _txt(ax, x0 + 1.2, T1a - 18.2, "a possible attempt resolves", fs=5.0, weight="bold", ha="left", va="top", color=DAMBER)
+    _txt(ax, x0 + 1.2, T1a - 22.4, "late reply, or\nlookup: received", fs=5.0, ha="left")
+    _status(ax, x0 + 18.2, T1a - 22.4, "confirmed", w=7.0, h=1.7)
+    _txt(ax, x0 + 1.2, T1a - 26.0, "silence, or\nlookup: not received", fs=5.0, ha="left")
+    _status(ax, x0 + 18.2, T1a - 26.0, "possible", w=7.0, h=1.7)
     _clock(ax, x0 + 2.2, T0a + 3.6, r=1.0, color=DAMBER)
-    w_txt = f"{w_star:g} steps" if w_star is not None else "a fixed window"
-    _txt(ax, x0 + 4.0, T0a + 3.6, f"MaySee-W also clears after\n{w_txt}, at a certified risk", fs=5.0, ha="left")
+    _txt(ax, x0 + 4.0, T0a + 3.6, "no reply is no proof: the\nrequest may arrive later", fs=5.0, ha="left")
 
     # ---- 4 gate
     x0 = P4[0]
@@ -595,19 +596,19 @@ def fig2_mechanism(out_dir):
     hy = T1 - 6.4
     for xx, lab in steps:
         _txt(ax, xx, hy, lab, fs=5.0, weight="bold", color=DSLATE)
-    _txt(ax, (xb0 + xms) / 2, hy + 0.2, "CV to b3?", fs=5.0, weight="bold", color=DSLATE)
+    _txt(ax, (xb0 + xms) / 2, hy + 0.2, "the CV goes to", fs=5.0, weight="bold", color=DSLATE)
     _txt(ax, xb0, hy - 2.4, "completed\nroles only", fs=5.0, color=DRED, va="top")
     _txt(ax, xms, hy - 2.4, "MaySee", fs=5.0, color=DBLUE, weight="bold", va="top")
     rows = [
         ("V1", "refused before write", "not delivered",
-         [("cleared", "S(ID) = {}"), ("cleared", "S(ID) = {}"), ("cleared", "S(ID) = {}")], ("send", False),
-         ("send", False)),
+         [("cleared", "S(ID) = {}"), ("cleared", "S(ID) = {}"), ("cleared", "S(ID) = {}")], ("b3", False),
+         ("b3", False)),
         ("V2", "timeout after write", "delivered",
          [("possible", "S(ID) = {b3}"), ("possible", "S(ID) = {b3}"), ("confirmed", "lookup:\nreceived")],
-         ("send", True), ("refuse", False)),
+         ("b3", True), ("another\nowner", False)),
         ("V3", "timeout after write", "not delivered",
-         [("possible", "S(ID) = {b3}"), ("possible", "S(ID) = {b3}"), ("cleared", "lookup:\nnot received")],
-         ("send", False), ("wait,\nthen send", False)),
+         [("possible", "S(ID) = {b3}"), ("possible", "S(ID) = {b3}"), ("possible", "lookup:\nnot received")],
+         ("b3", False), ("another\nowner", False)),
     ]
     for k, (v, sig, truth, cells, b0, ms) in enumerate(rows):
         yy = T1 - 15.6 - 8.8 * k
@@ -630,8 +631,8 @@ def fig2_mechanism(out_dir):
                 _status(ax, xx, yy - 1.9, "violation", w=6.6, h=1.6)
             else:
                 _check(ax, xx, yy - 1.9, s=0.75, color=OK_G, lw=1.4)
-    _txt(ax, 1.6, T0 + 2.8, "In V2 the reply was lost but b3 holds the ID; a view built from finished roles sees nothing "
-         "at b3,\nso the CV sent there completes the forbidden pair. MaySee keeps b3 as a possible observer.",
+    _txt(ax, 1.6, T0 + 2.8, "V2: the reply was lost but b3 holds the ID; counting finished roles sends the CV to b3 and "
+         "completes the pair.\nV3: nothing arrived, but nothing proves it; MaySee keeps b3 and sends the CV to another owner.",
          fs=5.0, ha="left", color=MUTED, style="italic")
     _key2(ax, [(1.2, "pill", ST_CONF, "confirmed"), (12.0, "pill", ST_POSS, "possible"), (22.0, "pill", ST_CLEAR, "cleared"),
                (32.0, "pill", RED, "violation")], y=2.1, h=3.0)
@@ -666,8 +667,8 @@ def fig3_algebra(oracle, out_dir):
     _txt(ax, (xr + xp) / 2, cy - 1.5, "reply lost:\ntimeout, reset", fs=5.0, color=DAMBER, va="top")
     _arr(ax, (xp + 1.5, cy + 1.1), (xc - 2.0, yc - 1.1), color=DSLATE, lw=0.9)
     _txt(ax, x0 + 25.2, cy + 4.2, "late reply, or\nlookup: received", fs=5.0, color=DSLATE, ha="left")
-    _arr(ax, (xp + 1.5, cy - 1.1), (xc - 2.0, yl + 1.1), color=OK_G, lw=0.9)
-    _txt(ax, x0 + 25.2, cy - 4.2, "lookup: not\nreceived", fs=5.0, color=OK_G, ha="left")
+    _txt(ax, xp + 0.4, cy - 4.0, "silence or 'not received':\nstays possible", fs=5.0, color=DAMBER,
+         ha="left", va="top")
     _txt(ax, x0 + 1.4, T0 + 3.4, "confirmed and possible attempts count as possible\nobservers; a cleared one never "
          "does", fs=5.0, ha="left", va="top", color=DAMBER)
 
@@ -750,7 +751,105 @@ def fig4_planner(oracle, out_dir):
     return _finish_canvas(fig, ax, out_dir / "fig4_planner.png")
 
 
-# ================================================================ result figures (5 to 9)
+# ================================================================ Fig. 5: MaySee under the agents
+def fig5_agent_router(out_dir):
+    """The agent deployment: a coordinator and one role agent per role decide when to send, check or give up; the MaySee
+    router decides where each send goes; below, the same send under a gate alone and under MaySee routing."""
+    out_dir = Path(out_dir)
+    PA, GAP, PB = 31.0, 2.5, 14.5
+    total = 0.5 + PA + GAP + PB + 1.0 + 3.0 + 0.5
+    fig, ax, ymax = _canvas(WIDTH * total / 100.0)
+    T1a = ymax - 0.5
+    T0a = T1a - PA
+    T1b = T0a - GAP
+    T0b = T1b - PB
+    P1, P2, P3, P4 = (0.5, 15.5), (16.0, 31.0), (31.5, 54.5), (55.0, 69.5)
+    TFS = 5.8
+    ay = T1a - 9.0
+
+    # ---- 1 coordinator
+    x0 = P1[0]
+    _panel(ax, *P1, T0a, T1a, "1", "Coordinator", LPURPLE, PURPLE, fs=TFS)
+    _person(ax, x0 + 2.2, T1a - 8.8, s=0.6, color=PURPLE, z=6)
+    _txt(ax, x0 + 4.4, T1a - 6.2, "writes the\ninstructions;\nreads the notes", fs=5.0, ha="left", va="top")
+    _txt(ax, x0 + 1.2, T1a - 13.6, "when an agent\ngives up", fs=5.0, ha="left", va="top", color=DPURPLE, weight="bold")
+    _pill(ax, x0 + 7.5, T1a - 18.6, "fresh agent", w=13.0, h=2.0, fc=WHITE, ec=PURPLE, color=DPURPLE)
+    _pill(ax, x0 + 7.5, T1a - 21.4, "in-house service", w=13.0, h=2.0, fc=WHITE, ec=PURPLE, color=DPURPLE)
+    _txt(ax, x0 + 1.2, T0a + 5.0, "notes: its only\nmemory of past roles", fs=5.0, ha="left", va="top", color=MUTED,
+         style="italic")
+
+    # ---- 2 role agent
+    x0 = P2[0]
+    _panel(ax, *P2, T0a, T1a, "2", "Role agent", LCYAN, CYAN, fs=TFS)
+    _arr(ax, (P1[1], ay), (x0 + 0.9, ay), color=PURPLE, lw=0.9, z=4)
+    _chip(ax, x0 + 2.4, T1a - 8.4, s=2.0, color=DCYAN, label="", z=6)
+    _txt(ax, x0 + 4.8, T1a - 6.4, "one per role;\ndecides when", fs=5.0, ha="left", va="top", color=DCYAN,
+         weight="bold")
+    for k, act in enumerate(("send", "check status", "give up")):
+        _pill(ax, x0 + 7.5, T1a - 14.0 - 2.8 * k, act, w=12.0, h=2.0, fc=WHITE, ec=CYAN, color=DCYAN, weight="bold")
+    _txt(ax, x0 + 1.2, T1a - 21.6, "each answer is one\nof these actions", fs=5.0, ha="left", va="top")
+    _txt(ax, x0 + 1.2, T0a + 6.0, "sees each outcome:\nreply, no reply or\nfailed early", fs=5.0, ha="left",
+         va="top", color=MUTED, style="italic")
+
+    # ---- 3 MaySee router
+    x0 = P3[0]
+    _panel(ax, *P3, T0a, T1a, "3", "MaySee router", LBLUE, BLUE, fs=TFS)
+    _arr(ax, (P2[1], T1a - 14.0), (x0 + 0.9, T1a - 14.0), color=CYAN, lw=0.9, z=4)
+    _lock(ax, x0 + 2.4, T1a - 8.2, s=0.95, color=DBLUE)
+    _txt(ax, x0 + 4.6, T1a - 6.4, "decides where\nevery send goes", fs=5.0, ha="left", va="top", color=DBLUE,
+         weight="bold")
+    steps = (("ledger", "possible observers\nof every field"), ("gate", "no owner may complete\na forbidden pair"),
+             ("planner", "most owner losses\nsurvived, then cost"), ("reserve", "write the attempt\ndown, then send"))
+    for k, (h, t) in enumerate(steps):
+        yy = T1a - 12.6 - 3.9 * k
+        _badge(ax, x0 + 1.9, yy - 0.6, 0.75, str(k + 1), BLUE, fs=4.6)
+        _txt(ax, x0 + 3.2, yy, h, fs=5.0, ha="left", weight="bold", color=DBLUE)
+        _txt(ax, x0 + 9.0, yy + 0.6, t, fs=5.0, ha="left", va="top")
+    _txt(ax, x0 + 1.2, T0a + 3.2, "no safe provider: hold one step", fs=5.0, ha="left", color=MUTED, style="italic")
+
+    # ---- 4 providers by log owner
+    x0 = P4[0]
+    _panel(ax, *P4, T0a, T1a, "4", "Providers", LGREEN, GREEN, fs=TFS)
+    bw, bh = P4[1] - P4[0] - 2.0, 5.6
+    for k, (b, es, curious) in enumerate((("b1", ("e05", "e06"), False), ("b2", ("e07", "e10"), True),
+                                         ("b3", ("e03", "e09"), False))):
+        by = T1a - 11.6 - 6.6 * k
+        _boundary(ax, x0 + 1.0, by, bw, bh, f"owner {b}", color=DGREEN)
+        for i, e in enumerate(es):
+            _server(ax, x0 + 7.6 + i * 3.4, by + 2.6, w=2.0, h=2.3, color=SLATE, z=6)
+            _txt(ax, x0 + 7.6 + i * 3.4, by + 0.7, e, fs=4.6, z=7)
+        if curious:
+            _person(ax, x0 + 2.4, by + 1.2, s=0.42, color=RED, z=9)
+    _arr(ax, (P3[1], T1a - 14.0), (x0 + 0.9, T1a - 14.0), color=BLUE, lw=0.9, z=4)
+    _txt(ax, x0 + 1.2, T0a + 4.2, "an owner pools\nits providers' logs", fs=5.0, ha="left", va="top", color=DGREEN,
+         style="italic")
+
+    # ---- the same send, two ways
+    _rbox(ax, (0.5, T0b), 69.0, PB, LSLATE, r=1.0, z=0)
+    _txt(ax, 1.6, T1b - 2.2, "Who picks the provider: the ID already went to b2 with a lost reply; the CV is next",
+         fs=5.6, weight="bold", ha="left")
+    cy = T1b - 7.4
+    for xs, title, said, col, ok, outcome in (
+            (1.4, "gate alone", "send to e07", DSLATE, False, "refused: b2 may hold the ID;\nthe agent has to guess again"),
+            (35.6, "MaySee routing", "send", DBLUE, True, "the router sends the CV to e05 (owner b1):\nsafe, and the "
+                                                          "most owner losses survived")):
+        _txt(ax, xs, T1b - 4.6, title, fs=5.0, ha="left", color=col, weight="bold")
+        _chip(ax, xs + 1.6, cy, s=1.8, color=DCYAN, label="", z=6)
+        _pill(ax, xs + 7.6, cy, said, w=8.2, h=2.0, fc=WHITE, ec=CYAN, color=DCYAN)
+        _arr(ax, (xs + 11.9, cy), (xs + 13.6, cy), color=GREY, lw=0.8, ms=5)
+        _lock(ax, xs + 15.0, cy + 0.1, s=0.75, color=DBLUE)
+        if ok:
+            _check(ax, xs + 17.2, cy, s=0.8, color=OK_G, lw=1.5)
+        else:
+            _cross(ax, xs + 17.2, cy, s=0.55, color=RED, lw=1.5)
+        _txt(ax, xs, cy - 2.2, outcome, fs=5.0, ha="left", va="top")
+
+    _key2(ax, [(1.2, "person", PURPLE, "coordinator"), (13.0, "chip", DCYAN, "role agent"), (24.6, "lock", DBLUE, "MaySee"),
+               (34.6, "server", SLATE, "provider"), (44.8, "person", RED, "curious owner")], y=2.1, h=3.0)
+    return _finish_canvas(fig, ax, out_dir / "fig5_agent_router.png")
+
+
+# ================================================================ result figures (6 to 9)
 def _label_ms(ax):
     for t in ax.get_yticklabels():
         if t.get_text() in (arm_label("MS"), arm_label("A4")):
@@ -758,15 +857,14 @@ def _label_ms(ax):
             t.set_color(DBLUE)
 
 
-def fig5_safety(primary_means, out_dir, window=None):
+def fig6_safety(primary_means, out_dir, window=None):
     """Per arm in the primary regime on the test seeds: (a) the share of cases with a leak, (b) the share finished
     outside, each under nominal faults and under forced lost replies. primary_means: rows of (population, arm, VIO,
     COMP_ext). `window` is the certified upper bound for MaySee-W, drawn as a whisker."""
     style()
     df = pd.DataFrame(primary_means)
-    order = [a for a in ("MS", "MS_W", "MS_count", "MS_cost", "LEDGER", "F000", "B2", "B4b", "B5a", "B6", "B0", "B4a",
-                         "B5s", "B1") if a in set(df.arm)]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(PRINTED_WIDTH_IN, 3.5), sharey=True,
+    order = [a for a in ("MS", "F000", "B2", "B4b", "B5a", "B6", "B0", "B4a", "B5s", "B1") if a in set(df.arm)]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(PRINTED_WIDTH_IN, 3.0), sharey=True,
                                gridspec_kw={"width_ratios": [1.0, 1.0]})
     y = np.arange(len(order))[::-1]
     for ax in (a, b):
@@ -782,11 +880,6 @@ def fig5_safety(primary_means, out_dir, window=None):
         a.scatter(v, y + off, marker=mk, s=22, c=cols if fc is None else WHITE, edgecolors=cols, lw=1.0, zorder=4,
                   label="nominal faults" if pop == "nominal" else "forced lost replies")
         b.scatter(c, y + off, marker=mk, s=22, c=cols if fc is None else WHITE, edgecolors=cols, lw=1.0, zorder=4)
-    if window is not None and "MS_W" in order:
-        yy = y[order.index("MS_W")] + 0.14
-        a.plot([0, window], [yy, yy], color=arm_colour("MS_W"), lw=0.9, zorder=3)
-        a.plot([window, window], [yy - 0.18, yy + 0.18], color=arm_colour("MS_W"), lw=0.9, zorder=3)
-        a.text(window * 1.15, yy, "certified bound", fontsize=7.0, va="center", color=DBLUE)
     a.set_xscale("symlog", linthresh=1e-3)
     a.set_xlim(-2e-4, 1.6)
     a.set_xticks([0, 1e-3, 1e-2, 1e-1, 1])
@@ -808,10 +901,10 @@ def fig5_safety(primary_means, out_dir, window=None):
     fig.legend(proxies, ["nominal faults", "forced lost replies"], loc="upper center", ncol=2, fontsize=7.5,
                bbox_to_anchor=(0.62, 1.0))
     fig.tight_layout(rect=(0, 0, 1, 0.94), w_pad=0.8)
-    return _save_plot(fig, Path(out_dir) / "fig5_safety.png")
+    return _save_plot(fig, Path(out_dir) / "fig6_safety.png")
 
 
-def fig6_attribution(factorial, rob_mean, out_dir):
+def fig7_attribution(factorial, rob_mean, out_dir):
     """(a) Factorial effects on COMP_ext with batch intervals, pooled over regimes, nominal and stress;
     (b) completion when one owner fails for the whole case, per planner objective."""
     style()
@@ -854,10 +947,10 @@ def fig6_attribution(factorial, rob_mean, out_dir):
     b.set_title("(b) planner objective")
     _xgrid(b)
     fig.tight_layout(w_pad=1.0)
-    return _save_plot(fig, Path(out_dir) / "fig6_attribution.png")
+    return _save_plot(fig, Path(out_dir) / "fig7_attribution.png")
 
 
-def fig7_hidden(hidden_rows, out_dir):
+def figS1_hidden(hidden_rows, out_dir):
     """VIO against the share h of providers whose real owner is hidden, per arm: (a) no ownership tags,
     (b) random tags, (c) cover tags (every merged provider tagged unknown)."""
     style()
@@ -880,7 +973,7 @@ def fig7_hidden(hidden_rows, out_dir):
     fig.legend(h, l, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.0), fontsize=7.5, handlelength=1.6,
                columnspacing=1.4)
     fig.tight_layout(rect=(0, 0.17, 1, 1), w_pad=0.8)
-    return _save_plot(fig, Path(out_dir) / "fig7_hidden.png")
+    return _save_plot(fig, Path(out_dir) / "figS1_hidden.png")
 
 
 def model_label(model):
@@ -1016,6 +1109,10 @@ def table1_suite(out_dir):
 def table2_headline(primary_table, comparisons, link_rows, out_dir):
     """Every arm in the primary regime on the test seeds, with MaySee minus arm on COMP_ext and its batch interval."""
     df = pd.DataFrame(primary_table)
+    keep = ("MS", "F000", "B2", "B4b", "B5a", "B6", "B0", "B4a", "B5s", "B1")
+    df = df[df.arm.isin(keep)].copy()
+    df["_o"] = df.arm.map({a: i for i, a in enumerate(keep)})
+    df = df.sort_values("_o")
     lk = pd.DataFrame(link_rows)
     rows = []
     for _, r in df.iterrows():
@@ -1059,16 +1156,16 @@ def table4_window(window, c7, out_dir):
     return out
 
 
-def table5_live(live, out_dir):
+def table4_live(live, out_dir):
     ct = live.get("class_crosstab", {})
     classes = ["OK", "FAILPRE", "UNKNOWN"]
     out = pd.DataFrame([{"Fault injected": i, **{f"Seen {o}": ct.get(i, {}).get(o, 0) for o in classes}} for i in classes])
-    out.to_csv(Path(out_dir) / "table5_live.csv", index=False)
-    _tex(out, Path(out_dir) / "table5_live.tex", "lrrr")
+    out.to_csv(Path(out_dir) / "table4_live.csv", index=False)
+    _tex(out, Path(out_dir) / "table4_live.tex", "lrrr")
     return out
 
 
-def table6_agent(agent, out_dir):
+def table5_agent(agent, out_dir):
     """Agent lane 2: per model and arm, leaks, completion, the in-house share, unfinished episodes, gate refusals or
     router holds, unreadable answers and model calls per case; the preregistered readings go to a json note."""
     rows = []
@@ -1079,10 +1176,10 @@ def table6_agent(agent, out_dir):
                          "Unfinished": f"{r['unfinished']:.3f}", "Refusals or holds": r["refusals"],
                          "Unreadable answers": r["invalid"], "Model calls per case": f"{r['calls']:.1f}"})
     out = pd.DataFrame(rows)
-    out.to_csv(Path(out_dir) / "table6_agent.csv", index=False)
-    _tex(out, Path(out_dir) / "table6_agent.tex", "llrrrrrrrr")
+    out.to_csv(Path(out_dir) / "table5_agent.csv", index=False)
+    _tex(out, Path(out_dir) / "table5_agent.tex", "llrrrrrrrr")
     note = {model_label(k): m.get("readings", {}) for k, m in agent.get("models", {}).items()}
-    (Path(out_dir) / "table6_agent_noninferiority.json").write_text(json.dumps(note, indent=1))
+    (Path(out_dir) / "table5_agent_readings.json").write_text(json.dumps(note, indent=1))
     return out
 
 
@@ -1093,9 +1190,9 @@ def read_json(path):
 
 
 def build_all(reports_dir, tables_dir, out_dir, smoke=False, agent_report=None):
-    """Draw figures 1 to 9 and write tables 1 to 6 from the committed reports. `smoke` reads the smoke reports.
-    Figure 8 and Table 6 come from agent lane 2 (reports/11_agent.json, amendment 6); the live transport lane is
-    reported in Table 5."""
+    """Draw Figures 1 to 9 (and the supplementary Figure S1) and write Tables 1 to 5 from the committed reports.
+    `smoke` reads the smoke reports. Figure 8 and Table 5 come from agent lane 2 (reports/11_agent.json, amendment 6);
+    the live transport lane is Table 4. MaySee-W is not part of the method (amendment 7) and has no figure or table."""
     R, T, out = Path(reports_dir), Path(tables_dir), Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     nm = (lambda full, sm: sm if smoke else full)
@@ -1111,12 +1208,12 @@ def build_all(reports_dir, tables_dir, out_dir, smoke=False, agent_report=None):
     means = pd.read_csv(T / nm("07_test_means.csv", "07_smoke_means.csv"))
     prim = means[(means.regime == C.PRIMARY_REGIME) & (means.family == C.PRIMARY_FAMILY)]
     made = {}
-    made["fig1"] = fig1_framework(out, w_star=window.get("w_star"))
+    made["fig1"] = fig1_framework(out)
     made["fig2"] = fig2_mechanism(out)
     made["fig3"] = fig3_algebra(oracle, out)
     made["fig4"] = fig4_planner(oracle, out)
-    c7 = test.get("C7", {})
-    made["fig5"] = fig5_safety(prim.to_dict(orient="records"), out, window=(c7.get("wilson95") or [None, None])[1])
+    made["fig5"] = fig5_agent_router(out)
+    made["fig6"] = fig6_safety(prim.to_dict(orient="records"), out)
     fact = test.get("C4", {}).get("factorial", {})
     rob_rows = test.get("C4", {}).get("rob_table", [])
     if rob_rows:                                     # test seeds: mean over regimes and families per arm
@@ -1124,8 +1221,8 @@ def build_all(reports_dir, tables_dir, out_dir, smoke=False, agent_report=None):
         rob = {a: float(rt[a].mean()) for a in ("MS", "MS_count", "MS_cost", "F000", "B2") if a in rt.columns}
     else:
         rob = s03.get("rob_mean_by_arm", {})
-    made["fig6"] = fig6_attribution(fact, rob, out)
-    made["fig7"] = fig7_hidden(hidden.get("table", []), out)
+    made["fig7"] = fig7_attribution(fact, rob, out)
+    made["figS1"] = figS1_hidden(hidden.get("table", []), out)
     if agent:
         made["fig8"] = fig8_agents(agent, out)
     made["fig9"] = fig9_linkage(link.get("table", []), out)
@@ -1133,8 +1230,7 @@ def build_all(reports_dir, tables_dir, out_dir, smoke=False, agent_report=None):
     pt = prim[prim.population == "nominal"].copy()
     table2_headline(pt.to_dict(orient="records"), test.get("C3", {}).get("comparisons", {}), link.get("table", []), out)
     table3_ablations(fact, rob, out)
-    table4_window(window, c7, out)
-    table5_live(live, out)
+    table4_live(live, out)
     if agent:
-        table6_agent(agent, out)
+        table5_agent(agent, out)
     return made

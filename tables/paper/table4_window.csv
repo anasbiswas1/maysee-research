@@ -1,2 +1,0 @@
-Calibration cases,alpha,delta,Window w* (steps),Fresh test cases,False clears,Leaks,Rate [95% Wilson]
-900,0.05,0.1,2.25,360,2,0,"0.006 [0.002, 0.020]"
